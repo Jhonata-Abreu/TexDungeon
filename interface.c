@@ -1,9 +1,11 @@
 #include<stdio.h>
 #include <windows.h>
+#include <stdbool.h>
 #include"jogo.h"
 
-COORD pos = {4, 0}; // Inicializa a posição do personagem no início da masmorra;
-char campo_visao[10][21];
+COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
+char campo_visao[ALTURA][LARGURA + 1];
+int salaAtual = 0;
 
 void mostrar_menu(void){
     printf("1-Iniciar nova partida\n");
@@ -35,9 +37,7 @@ void mostrar_ranking(const char *txtRanking){
     fclose(arqRanking);
 }
 
-
-// Função para imprimir a masmorra
-
+// Função que verifica se há linha de visão entre o personagem e um alvo
 bool linhaVisao(int alvoX, int alvoY){
     int x = pos.X;
     int y = pos.Y;
@@ -49,11 +49,11 @@ bool linhaVisao(int alvoX, int alvoY){
     int err = dx - dy;
 
     while(true){
-        if(masmorra[y][x] == '#'){
-            return false; // linha de visão obstruída por uma parede
-        }
         if(x == alvoX && y == alvoY){
             break; // chegou ao alvo
+        }
+        if(salas[salaAtual].mapa[y][x] == '#'){
+            return false; // linha de visão obstruída por uma parede
         }
         // Calcula o erro e ajusta a posição
         int e2 = err * 2;
@@ -72,9 +72,10 @@ bool linhaVisao(int alvoX, int alvoY){
     return true; // linha de visão desobstruída
 }
 
+// Função para atualizar o campo de visão
 void atualizarVisao(){
-    for(int i = 0; i < 10; i++){
-        for(int j = 0; j < 21; j++){
+    for(int i = 0; i < ALTURA; i++){
+        for(int j = 0; j < LARGURA; j++){
             // Lógica para atualizar o campo de visão
             int dx = j - pos.X;
             int dy = i - pos.Y;
@@ -90,9 +91,22 @@ void atualizarVisao(){
     }
 }
 
+// Função para trocar de sala
+void trocarSala(int *salaAtual, COORD *pos) {
+    // verifica se não está na última sala
+    if(salas[*salaAtual].mapa[pos->Y][pos->X] == '>' && *salaAtual < (MAX_SALAS - 1)){
+        (*salaAtual)++;
+        pos->X = 1;
+    }
+    // verifica se não está na primeira sala 
+    else if(salas[*salaAtual].mapa[pos->Y][pos->X] == '<' && *salaAtual > 0){
+        (*salaAtual)--;
+        pos->X = LARGURA - 2;
+    }
+}
 
-
-void des_masmorra(char masmorra[10][21], COORD *pos)
+// Função para desenhar a masmorra
+void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
 {
     int i, j;
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
@@ -101,16 +115,12 @@ void des_masmorra(char masmorra[10][21], COORD *pos)
 
     atualizarVisao(); // Atualiza o campo de visão antes de desenhar a masmorra
 
-    for(i = 0; i < 10; i++ )
+    for(i = 0; i < ALTURA; i++ )
     {
-        for(j = 0; j < 20; j++)
+        for(j = 0; j < LARGURA; j++)
         {
             if(campo_visao[i][j] == 0){
-                if(masmorra[i][j] == '#'){
-                    printf("#");
-                } else {
                     printf(" ");
-                }
             }
             else if (i == pos->Y && j == pos->X)
             {
@@ -118,7 +128,7 @@ void des_masmorra(char masmorra[10][21], COORD *pos)
             }
             else
             {
-                printf("%c", masmorra[i][j]);
+                printf("%c", salas[salaAtual].mapa[i][j]);
             }
             
         }

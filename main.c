@@ -5,8 +5,8 @@
 #include"jogo.h"
 
 /*
-    Comando para compilar no terminal(copiar e colar no terminal): gcc main.c interface.c entidades.c -o app
-    Comando para executar(copiar e colar no terminal): ./app
+    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 main.c interface.c entidades.c -o app.exe
+    Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
 
@@ -14,10 +14,6 @@ int main()
 {
     int opt;
     char textRanking[50];
-
-    // COORD pos;//COORD tipo especifico de variavel da wind para determinar a localização
-    // pos.X = 4;
-    // pos.Y = 0;
 
     mostrar_menu();
     // loop para menu de navegação
@@ -34,7 +30,7 @@ int main()
             system("cls");
             while (1)
             {
-                des_masmorra(masmorra, &pos);
+                des_masmorra(salas[salaAtual].mapa, &pos);
                 mov(&pos);
                 Sleep(100);
             }

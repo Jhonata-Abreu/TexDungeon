@@ -1,10 +1,19 @@
 #ifndef JOGO_H
 #define JOGO_H
 #include <windows.h>
+#define MAX_SALAS 4
+#define ALTURA 30
+#define LARGURA 50
 
+typedef struct
+{
+    char mapa[ALTURA][LARGURA + 1];
+    
+}Sala;
 // Declaração da masmorra e campo de visão
-extern char masmorra[10][21];
-extern char campo_visao[10][21];
+extern Sala salas[MAX_SALAS];
+extern int salaAtual;
+extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;
 
 #endif
