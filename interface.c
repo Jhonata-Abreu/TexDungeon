@@ -5,6 +5,7 @@
 
 COORD pos = {4, 0}; // Inicializa a posição do personagem no início da masmorra;
 char campo_visao[10][21];
+int salaAtual = 0;
 
 void mostrar_menu(void){
     printf("1-Iniciar nova partida\n");
@@ -36,9 +37,7 @@ void mostrar_ranking(const char *txtRanking){
     fclose(arqRanking);
 }
 
-
-// Função para imprimir a masmorra
-
+// Função que verifica se há linha de visão entre o personagem e um alvo
 bool linhaVisao(int alvoX, int alvoY){
     int x = pos.X;
     int y = pos.Y;
@@ -50,11 +49,11 @@ bool linhaVisao(int alvoX, int alvoY){
     int err = dx - dy;
 
     while(true){
-        if(salas[salaAtual].mapa[y][x] == '#'){
-            return false; // linha de visão obstruída por uma parede
-        }
         if(x == alvoX && y == alvoY){
             break; // chegou ao alvo
+        }
+        if(salas[salaAtual].mapa[y][x] == '#'){
+            return false; // linha de visão obstruída por uma parede
         }
         // Calcula o erro e ajusta a posição
         int e2 = err * 2;
@@ -73,9 +72,10 @@ bool linhaVisao(int alvoX, int alvoY){
     return true; // linha de visão desobstruída
 }
 
+// Função para atualizar o campo de visão
 void atualizarVisao(){
     for(int i = 0; i < 10; i++){
-        for(int j = 0; j < 21; j++){
+        for(int j = 0; j < 20; j++){
             // Lógica para atualizar o campo de visão
             int dx = j - pos.X;
             int dy = i - pos.Y;
@@ -91,19 +91,21 @@ void atualizarVisao(){
     }
 }
 
-void trocarSala(COORD *pos) {
-    if(salas[salaAtual].mapa[pos->X][pos->Y] == '>'){
-        salaAtual += 1;
+// Função para trocar de sala
+void trocarSala(int *salaAtual, COORD *pos) {
+    if(salas[*salaAtual].mapa[pos->Y][pos->X] == '>'){
+        (*salaAtual)++;
         pos->X = 1;
         pos->Y = 1;
-    } else if(salas[salaAtual].mapa[pos->X][pos->Y] == '<'){
-        salaAtual -= 1;
-        pos->X = 20;
-        pos->Y = 7;
+    } else if(salas[*salaAtual].mapa[pos->Y][pos->X] == '<'){
+        (*salaAtual)--;
+        pos->X = 18;
+        pos->Y = 6;
     }
 }
 
-void des_masmorra(Sala salas[salaAtual].mapas[10][21], COORD *pos)
+// Função para desenhar a masmorra
+void des_masmorra(char mapa[10][21], COORD *pos)
 {
     int i, j;
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
@@ -117,7 +119,7 @@ void des_masmorra(Sala salas[salaAtual].mapas[10][21], COORD *pos)
         for(j = 0; j < 20; j++)
         {
             if(campo_visao[i][j] == 0){
-                if(salas[salaAtual].mapa[i][j] == '#'){
+                if(mapa[i][j] == '#'){
                     printf("#");
                 } else {
                     printf(" ");
@@ -147,5 +149,3 @@ void ocultar_cur()
     cursorinfo.bVisible = FALSE;
     SetConsoleCursorInfo(hsaida, &cursorinfo);
 }
-
-// Função para trocar de sala

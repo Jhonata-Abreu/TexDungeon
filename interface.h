@@ -13,7 +13,7 @@ void des_masmorra(char masmorra[10][21], COORD *pos);
 void atualizarVisao();
 void ocultar_cur();
 bool linhaVisao(int alvoX, int alvoY);
-void trocarSala(COORD *pos);
+void trocarSala(int *salaAtual, COORD *pos);
 
 
 #endif
