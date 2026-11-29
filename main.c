@@ -1,5 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<string.h>
 #include"interface.h"
 #include"entidades.h"
 #include"jogo.h"
@@ -12,13 +13,27 @@
 
 int main()
 {
+    SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
+    char matriz_pers[24][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa_de_garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco_hidraulico", "Diamante",
+                                  "Desodorante", "Repimboca_da_parafuseta", "Omnitrix", "Cubo magico", "Ponta de lança que eu fiz no Far Cry Primal",
+                                 "GTA IV", "Um Mecanimal de miniatura", "Livro do Stainbrunch", "Bicicleta do Moises", 
+                                 "Amolador de facas feitas aos Domingos", "Escudo", "Flexa", "Mousepad da pixau", "Lapiseira de caneta"};
+    
+    //Inicializa o jogador
+    jogador personagem;
+    personagem.barravida = 6;
+    personagem.turno = 0;
+    personagem.pontos = 0;
+    personagem.bolsa.Pocao = 0;
+    
+
     int opt;
     char textRanking[50];
 
     mostrar_menu();
     // loop para menu de navegação
     do{
-        if(scanf("%d", &opt) != 1){
+        if(scanf("%d", &opt) != 1 || opt > 4 || opt < 1){
             while(getchar() != '\n');
             printf("opcao invalida\n");
             continue;
@@ -30,9 +45,11 @@ int main()
             system("cls");
             while (1)
             {
+                ////////////////////////////////////////////////////////////////////////////////////
                 des_masmorra(salas[salaAtual].mapa, &pos);
                 mov(&pos);
                 Sleep(100);
+                ////////////////////////////////////////////////////////////////////////////////////
             }
         }
 

@@ -16,4 +16,22 @@ extern int salaAtual;
 extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;
 
+
+typedef struct {
+
+    int Pocao;
+    char item[24][70];
+
+}inventario;
+
+typedef struct {
+    
+    COORD posicao;
+    int barravida, pontos, turno;
+    inventario bolsa;
+
+}jogador;
+
+
+                        
 #endif

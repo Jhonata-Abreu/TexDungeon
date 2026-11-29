@@ -1,12 +1,12 @@
 #include<stdio.h>
 #include <windows.h>
 #include <stdbool.h>
+#include"entidades.h"
 #include"jogo.h"
 
 COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
 char campo_visao[ALTURA][LARGURA + 1];
 int salaAtual = 0;
-
 void mostrar_menu(void){
     printf("1-Iniciar nova partida\n");
     printf("2-Carregar jogo salvo\n");
