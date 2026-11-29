@@ -3,8 +3,8 @@
 #include <stdbool.h>
 #include"jogo.h"
 
-COORD pos = {4, 0}; // Inicializa a posição do personagem no início da masmorra;
-char campo_visao[ALTURA][LARGURA];
+COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
+char campo_visao[ALTURA][LARGURA + 1];
 int salaAtual = 0;
 
 void mostrar_menu(void){
@@ -93,14 +93,15 @@ void atualizarVisao(){
 
 // Função para trocar de sala
 void trocarSala(int *salaAtual, COORD *pos) {
-    if(salas[*salaAtual].mapa[pos->Y][pos->X] == '>'){
+    // verifica se não está na última sala
+    if(salas[*salaAtual].mapa[pos->Y][pos->X] == '>' && *salaAtual < (MAX_SALAS - 1)){
         (*salaAtual)++;
         pos->X = 1;
-        pos->Y = 1;
-    } else if(salas[*salaAtual].mapa[pos->Y][pos->X] == '<'){
+    }
+    // verifica se não está na primeira sala 
+    else if(salas[*salaAtual].mapa[pos->Y][pos->X] == '<' && *salaAtual > 0){
         (*salaAtual)--;
-        pos->X = 18;
-        pos->Y = 6;
+        pos->X = LARGURA - 2;
     }
 }
 
@@ -119,11 +120,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
         for(j = 0; j < LARGURA; j++)
         {
             if(campo_visao[i][j] == 0){
-                if(mapa[i][j] == '#'){
-                    printf("#");
-                } else {
                     printf(" ");
-                }
             }
             else if (i == pos->Y && j == pos->X)
             {
