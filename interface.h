@@ -2,6 +2,8 @@
 #define INTERFACE_H
 #include <windows.h>
 #include <stdbool.h>
+#include"jogo.h"
+
 
 // Funções de interface do menu e ranking
 void mostrar_menu(void);
@@ -9,7 +11,7 @@ void mostrar_subMenu(void);
 void mostrar_ranking(const char *txtRanking);
 
 // Funções para desenhar a masmorra e atualizar o campo de visão
-void des_masmorra(char masmorra[10][21], COORD *pos);
+void des_masmorra(char masmorra[ALTURA][LARGURA], COORD *pos);
 void atualizarVisao();
 void ocultar_cur();
 bool linhaVisao(int alvoX, int alvoY);

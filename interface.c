@@ -4,7 +4,7 @@
 #include"jogo.h"
 
 COORD pos = {4, 0}; // Inicializa a posição do personagem no início da masmorra;
-char campo_visao[10][21];
+char campo_visao[ALTURA][LARGURA];
 int salaAtual = 0;
 
 void mostrar_menu(void){
@@ -74,8 +74,8 @@ bool linhaVisao(int alvoX, int alvoY){
 
 // Função para atualizar o campo de visão
 void atualizarVisao(){
-    for(int i = 0; i < 10; i++){
-        for(int j = 0; j < 20; j++){
+    for(int i = 0; i < ALTURA; i++){
+        for(int j = 0; j < LARGURA; j++){
             // Lógica para atualizar o campo de visão
             int dx = j - pos.X;
             int dy = i - pos.Y;
@@ -105,7 +105,7 @@ void trocarSala(int *salaAtual, COORD *pos) {
 }
 
 // Função para desenhar a masmorra
-void des_masmorra(char mapa[10][21], COORD *pos)
+void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
 {
     int i, j;
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
@@ -114,9 +114,9 @@ void des_masmorra(char mapa[10][21], COORD *pos)
 
     atualizarVisao(); // Atualiza o campo de visão antes de desenhar a masmorra
 
-    for(i = 0; i < 10; i++ )
+    for(i = 0; i < ALTURA; i++ )
     {
-        for(j = 0; j < 20; j++)
+        for(j = 0; j < LARGURA; j++)
         {
             if(campo_visao[i][j] == 0){
                 if(mapa[i][j] == '#'){
