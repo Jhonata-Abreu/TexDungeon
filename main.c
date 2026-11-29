@@ -34,7 +34,7 @@ int main()
             system("cls");
             while (1)
             {
-                des_masmorra(masmorra, &pos);
+                des_masmorra(salas[salaAtual].mapa, &pos);
                 mov(&pos);
                 Sleep(100);
             }

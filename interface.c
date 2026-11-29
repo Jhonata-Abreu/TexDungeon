@@ -1,5 +1,6 @@
 #include<stdio.h>
 #include <windows.h>
+#include <stdbool.h>
 #include"jogo.h"
 
 COORD pos = {4, 0}; // Inicializa a posição do personagem no início da masmorra;
@@ -49,7 +50,7 @@ bool linhaVisao(int alvoX, int alvoY){
     int err = dx - dy;
 
     while(true){
-        if(masmorra[y][x] == '#'){
+        if(salas[salaAtual].mapa[y][x] == '#'){
             return false; // linha de visão obstruída por uma parede
         }
         if(x == alvoX && y == alvoY){
@@ -90,9 +91,19 @@ void atualizarVisao(){
     }
 }
 
+void trocarSala(COORD *pos) {
+    if(salas[salaAtual].mapa[pos->X][pos->Y] == '>'){
+        salaAtual += 1;
+        pos->X = 1;
+        pos->Y = 1;
+    } else if(salas[salaAtual].mapa[pos->X][pos->Y] == '<'){
+        salaAtual -= 1;
+        pos->X = 20;
+        pos->Y = 7;
+    }
+}
 
-
-void des_masmorra(char masmorra[10][21], COORD *pos)
+void des_masmorra(Sala salas[salaAtual].mapas[10][21], COORD *pos)
 {
     int i, j;
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
@@ -106,7 +117,7 @@ void des_masmorra(char masmorra[10][21], COORD *pos)
         for(j = 0; j < 20; j++)
         {
             if(campo_visao[i][j] == 0){
-                if(masmorra[i][j] == '#'){
+                if(salas[salaAtual].mapa[i][j] == '#'){
                     printf("#");
                 } else {
                     printf(" ");
@@ -118,7 +129,7 @@ void des_masmorra(char masmorra[10][21], COORD *pos)
             }
             else
             {
-                printf("%c", masmorra[i][j]);
+                printf("%c", salas[salaAtual].mapa[i][j]);
             }
             
         }
@@ -136,3 +147,5 @@ void ocultar_cur()
     cursorinfo.bVisible = FALSE;
     SetConsoleCursorInfo(hsaida, &cursorinfo);
 }
+
+// Função para trocar de sala

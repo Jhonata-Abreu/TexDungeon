@@ -1,6 +1,7 @@
 #ifndef INTERFACE_H
 #define INTERFACE_H
 #include <windows.h>
+#include <stdbool.h>
 
 // Funções de interface do menu e ranking
 void mostrar_menu(void);
@@ -12,6 +13,7 @@ void des_masmorra(char masmorra[10][21], COORD *pos);
 void atualizarVisao();
 void ocultar_cur();
 bool linhaVisao(int alvoX, int alvoY);
+void trocarSala(COORD *pos);
 
 
 #endif

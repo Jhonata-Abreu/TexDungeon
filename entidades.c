@@ -1,4 +1,6 @@
 #include <windows.h>
+#include <stdbool.h>
+#include "interface.h"
 #include "jogo.h"
 
 
@@ -14,8 +16,8 @@ Sala salas[2] =
         "###......###########", 
         "#####...........####", 
         "#######........#####", 
-        "........###.........", 
-        "########............", 
+        "........###........>", 
+        "########...........#", 
         "####################", 
         "####################"
     }
@@ -25,7 +27,7 @@ Sala salas[2] =
         .mapa = {
 
             "###################",
-            "#........#........#",
+            "<........#........#",
             "#.####...#...####.#",
             "#.................#",
             "#.###.#####.###...#",
@@ -49,6 +51,8 @@ void mov(COORD *pos)
     int n_posx = pos->X;
     int n_posy = pos->Y; 
 
+    //trocarSala(pos); // Verifica se o jogador está em uma porta e troca de sala se necessário
+
     // Verifica se as teclas A, D, W ou S foram pressionadas e atualiza a posição do personagem
     if (GetAsyncKeyState('A') & 0x8000) n_posx--;
     if (GetAsyncKeyState('D') & 0x8000) n_posx++;
@@ -58,9 +62,9 @@ void mov(COORD *pos)
     // Verifica se a nova posição está dentro dos limites da masmorra e não é uma parede
     if ( n_posx >= 0 && n_posx < 20 &&
     n_posy >= 0 && n_posy < 10 &&
-    masmorra[n_posy][n_posx] != '#')
+    salas[salaAtual].mapa[n_posy][n_posx] != '#')
     {
-
+        trocarSala(pos); // Verifica se o jogador está em uma porta e troca de sala se necessário
         pos->X = n_posx;
         pos->Y = n_posy;
     }
