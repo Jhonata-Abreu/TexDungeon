@@ -10,7 +10,7 @@ void mov(COORD *pos);
 typedef struct {
 
     //O primeiro [] é a pontuação que o item vale, o segundo [] é a quantidade de itens que a pessoa tem.
-
+    //teste para ver se funcionou
     int tocha[1][1];
     int espada;
     int capa;
