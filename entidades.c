@@ -209,6 +209,32 @@ void mov(COORD *pos)
         
     }
     
+    //  Abrir o inventario, M = Menu
+    if (GetAsyncKeyState('M') & 0x8000) {
+        system("cls");
+
+        int pular_linha = 0;
+        for (int i = 0; i < NumItem; i++) {
+
+            printf("Num %d: %s", NumItem, personagem.bolsa.item[i]);
+
+            if (pular_linha == 0) {
+                printf("\t");
+                pular_linha = 1;
+
+            } else {
+                printf("\n\n");
+                pular_linha = 0;
+
+            }
+            
+        }
+        
+        Sleep(100);
+        printf("\n");
+        system("pause");
+    } 
+
     // Verifica se a nova posição está dentro dos limites da masmorra e não é uma parede
     if ( n_posx >= 0 && n_posx < LARGURA &&
     n_posy >= 0 && n_posy < ALTURA && valida_turno == 1 &&

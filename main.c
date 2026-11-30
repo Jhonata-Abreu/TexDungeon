@@ -29,6 +29,9 @@ void verificacao(){
     //Itens
     itens[0][5][22] = 1;
     controleItem[0][5][22] = 2;
+
+    itens[0][4][41] = 1;
+    controleItem[0][4][41] = 2;
 }
 
 int main()

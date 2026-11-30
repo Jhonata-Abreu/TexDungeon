@@ -222,7 +222,9 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
         system("cls");
 
     } 
+    
     //printf("\nUse as teclas W, A, S e D para se movimentar.Pressione F para usar poções. Pressione ESC para sair.\n");
+    
 }
 
 // Função para ocultar o cursor do console
