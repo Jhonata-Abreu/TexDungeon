@@ -15,7 +15,8 @@ jogador personagem;
 //Definindo os pontos em que há itens, poções ou armadilhas.
 void verificacao(){
     //Armadilhas
-    
+    armadilhas[0][7][7] = 1;
+    controleArmadilha[0][7][7] = 1;
     
 
     //Poções
@@ -36,7 +37,7 @@ int main()
                                  "Amolador de facas feitas aos Domingos", "Escudo", "Flexa", "Mousepad da pixau", "Lapiseira de caneta"};
     
     //Inicializa o jogador
-    personagem.barravida = 6;
+    personagem.barravida = 7;
     personagem.turno = 0;
     personagem.pontos = 0;
     personagem.bolsa.Pocao = 0;

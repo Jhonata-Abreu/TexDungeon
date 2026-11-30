@@ -166,34 +166,59 @@ extern jogador personagem;
 // Função para movimentar o personagem na masmorra
 void mov(COORD *pos)
 {
-    
+    int valida_turno = 0;
     int n_posx = pos->X;
     int n_posy = pos->Y; 
 
     // Verifica se as teclas A, D, W ou S foram pressionadas e atualiza a posição do personagem
-    if (GetAsyncKeyState('A') & 0x8000) n_posx--;
-    if (GetAsyncKeyState('D') & 0x8000) n_posx++;
-    if (GetAsyncKeyState('W') & 0x8000) n_posy--;
-    if (GetAsyncKeyState('S') & 0x8000) n_posy++;
+    if (GetAsyncKeyState('A') & 0x8000){  
+        n_posx--;
+        valida_turno = 1;
+    }
+
+    if (GetAsyncKeyState('D') & 0x8000) {
+        n_posx++;
+        valida_turno = 1;
+    }
+    if (GetAsyncKeyState('W') & 0x8000) {
+        n_posy--;
+        valida_turno = 1;
+    }
+    if (GetAsyncKeyState('S') & 0x8000) {
+        n_posy++;
+        valida_turno = 1;
+    }
     if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) exit(0); // Sai do jogo se a tecla ESC for pressionada
     if (GetAsyncKeyState('F') & 0x8000) {
-        if (personagem.bolsa.Pocao > 0) {
+        if (personagem.barravida == 7) {
+            printf("Sua vida está cheia");
+
+        } else if (personagem.bolsa.Pocao > 0) {
+            
             personagem.bolsa.Pocao--;
             personagem.barravida += 2;
-        } else {
+            personagem.turno++;
+            if (personagem.barravida > 7) personagem. barravida = 7;
+            
+            
+        } else if (personagem.bolsa.Pocao == 0) {
             printf("Você não tem poções");
+
         }
+        
     }
     
     // Verifica se a nova posição está dentro dos limites da masmorra e não é uma parede
     if ( n_posx >= 0 && n_posx < LARGURA &&
-    n_posy >= 0 && n_posy < ALTURA &&
+    n_posy >= 0 && n_posy < ALTURA && valida_turno == 1 &&
     salas[salaAtual].mapa[n_posy][n_posx] != '#')
     {
         pos->X = n_posx;
         pos->Y = n_posy;
+        personagem.turno++;
     }
     
     trocarSala(&salaAtual, pos); // Verifica se o jogador está em uma porta e troca de sala se necessário
     
+
 }
