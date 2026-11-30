@@ -15,7 +15,7 @@ extern Sala salas[MAX_SALAS];
 extern int salaAtual;
 extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;
-
+extern int manterjogo;
 
 typedef struct {
 

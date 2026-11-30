@@ -162,6 +162,7 @@ Sala salas[MAX_SALAS] =
 };
 
 extern jogador personagem;
+extern int manterjogo;
 
 // Função para movimentar o personagem na masmorra
 void mov(COORD *pos)
@@ -188,7 +189,10 @@ void mov(COORD *pos)
         n_posy++;
         valida_turno = 1;
     }
-    if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) exit(0); // Sai do jogo se a tecla ESC for pressionada
+    if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) { // Sai do jogo se a tecla ESC for pressionada
+        manterjogo = 0;
+    } 
+
     if (GetAsyncKeyState('F') & 0x8000) {
         if (personagem.barravida == 7) {
             printf("Sua vida está cheia");

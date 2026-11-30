@@ -9,10 +9,12 @@ COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmor
 char campo_visao[ALTURA][LARGURA + 1];
 int salaAtual = 0;
 void mostrar_menu(void){
+    system("cls");
     printf("1-Iniciar nova partida\n");
     printf("2-Carregar jogo salvo\n");
     printf("3-Mostrar ranking\n");
     printf("4-Sair do jogo\n");
+    printf("Escolha: ");
 }
 
 void mostrar_subMenu(void){
@@ -107,6 +109,7 @@ void trocarSala(int *salaAtual, COORD *pos) {
 }
 
 extern jogador personagem;
+extern int manterjogo;
 
 // Função para desenhar a masmorra
 void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
