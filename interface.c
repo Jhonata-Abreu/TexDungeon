@@ -108,9 +108,6 @@ void trocarSala(int *salaAtual, COORD *pos) {
     }
 }
 
-extern jogador personagem;
-extern int manterjogo;
-
 // Função para desenhar a masmorra
 void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
 {
@@ -139,6 +136,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                     controleArmadilha[salaAtual][i][j] = 2;
                     personagem.barravida -= 2;
                     jaRealizado = 3;    
+
                 }
 
                 //Se estiver em uma poção
@@ -151,6 +149,14 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 }
 
                 //Se estiver em um item
+                if (itens[salaAtual][i][j] == 1 && controleItem[salaAtual][i][j] == 2) {
+                    controleItem[salaAtual][i][j] = 1;
+                    NumItem++;
+                    Ctrl = 1;
+                    
+                } else if (controleItem[salaAtual][i][j] == 1) {
+                    jaRealizado = 1;
+                }
 
 
             }
@@ -188,23 +194,35 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
     
     //Caso a pessoa já tenha passado pelo ponto de poção, armadilha ou item
     if (jaRealizado == 1) {
-        printf("Esse item já foi pego.\n\n");
-        system("pause"); //Para não ficar piscando sem parar
-        system("cls"); //Para limpar a mesnagem apos a pessoa sair de cima do item/poção/armadilha
-
+        if (Ctrl == 1)
+        {
+            printf("Você achou o/a %s", personagem.bolsa.item[NumItem]);
+            Sleep(2000);
+            Ctrl = 0;
+            system("pause"); 
+            system("cls");
+                    
+        } else { 
+            printf("Esse item já foi pego.\n\n");
+            Sleep(100);
+            system("pause"); //Para não ficar piscando sem parar
+            system("cls"); //Para limpar a mesnagem apos a pessoa sair de cima do item/poção/armadilha
+        
+        }
     } else if (jaRealizado == 2) {
         printf("Essa poção já foi pega.\n\n");
+        Sleep(1000);
         system("pause");
         system("cls");
 
     } else if (jaRealizado == 3) {
         printf("Você caiu caiu em uma armadilha, levou 2 de dano e ela se desfez \n\n");
+        Sleep(1000);
         system("pause");
         system("cls");
 
     } 
-    
-    printf("\nUse as teclas W, A, S e D para se movimentar.Pressione F para usar poções. Pressione ESC para sair.\n");
+    //printf("\nUse as teclas W, A, S e D para se movimentar.Pressione F para usar poções. Pressione ESC para sair.\n");
 }
 
 // Função para ocultar o cursor do console

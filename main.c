@@ -11,7 +11,8 @@
 */
 
 jogador personagem;
-int manterJogo;
+
+int manterjogo, NumItem = 0, Ctrl;
 
 //Definindo os pontos em que há itens, poções ou armadilhas.
 void verificacao(){
@@ -25,6 +26,8 @@ void verificacao(){
     controleVida[0][1][5] = 1;
 
     //Itens
+    itens[0][5][22] = 1;
+    controleItem[0][5][22] = 2;
 }
 
 int main()
@@ -49,23 +52,23 @@ int main()
 
     int opt;
     char textRanking[50];
-
+    
+     // loop para menu de navegação
     do{
         mostrar_menu();
-        // loop para menu de navegação
+       
         
         if(scanf("%d", &opt) != 1 || opt > 4 || opt < 1){
             while(getchar() != '\n');
-            printf("\nopcao invalida: Digite novamnte\n\n");
             continue;
         }
 
         if(opt == 1){
             // Lógica para iniciar nova partida
-            manterJogo = 1;
+            manterjogo = 1;
             ocultar_cur();
             system("cls");
-            while (manterJogo)
+            while (manterjogo)
             {
                 ////////////////////////////////////////////////////////////////////////////////////
                 des_masmorra(salas[salaAtual].mapa, &pos);

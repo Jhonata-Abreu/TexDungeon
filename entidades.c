@@ -161,9 +161,6 @@ Sala salas[MAX_SALAS] =
     }
 };
 
-extern jogador personagem;
-extern int manterjogo;
-
 // Função para movimentar o personagem na masmorra
 void mov(COORD *pos)
 {
@@ -220,6 +217,7 @@ void mov(COORD *pos)
         pos->X = n_posx;
         pos->Y = n_posy;
         personagem.turno++;
+        
     }
     
     trocarSala(&salaAtual, pos); // Verifica se o jogador está em uma porta e troca de sala se necessário
