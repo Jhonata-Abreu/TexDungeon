@@ -7,8 +7,8 @@
 void mov(COORD *pos);
 
 
-int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
-int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
+extern int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
+extern int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 //Funcionamento:
 /*
 Vou colocar nos pontos que eu definir na matriz, se há algo usando "itens, armadilhas e localvida"

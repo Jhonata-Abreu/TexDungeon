@@ -196,7 +196,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
     if (jaRealizado == 1) {
         if (Ctrl == 1)
         {
-            printf("Você achou o/a %s", personagem.bolsa.item[NumItem]);
+            printf("Você achou um/uma %s", personagem.bolsa.item[NumItem]);
             Sleep(2000);
             Ctrl = 0;
             system("pause"); 
