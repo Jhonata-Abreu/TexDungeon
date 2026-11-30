@@ -1,5 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<string.h>
 #include"interface.h"
 #include"entidades.h"
 #include"jogo.h"
@@ -9,41 +10,96 @@
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
+jogador personagem;
+int manterjogo, NumItem = 0, Ctrl;
+int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
+int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
+
+//Definindo os pontos em que há itens, poções ou armadilhas.
+void verificacao(){
+    //Armadilhas
+    armadilhas[0][7][7] = 1;
+    controleArmadilha[0][7][7] = 1;
+    
+
+    //Poções
+    localvida[0][1][5] = 1;
+    controleVida[0][1][5] = 1;
+
+    //Itens
+    itens[0][5][22] = 1;
+    controleItem[0][5][22] = 2;
+
+    itens[0][4][41] = 1;
+    controleItem[0][4][41] = 2;
+}
 
 int main()
 {
+    
+    verificacao();
+    SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
+    char matriz_pers[24][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa_de_garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco_hidraulico",
+                                 "Desodorante", "Repimboca_da_parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
+                                 "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "Diamante",
+                                 "Escudo", "Flexa", "Mousepad da pixau", "Lapiseira de caneta", "Ponta de lança que eu fiz no Far Cry Primal"};
+    
+    //Inicializa o jogador
+    personagem.barravida = 7;
+    personagem.turno = 0;
+    personagem.pontos = 0;
+    personagem.bolsa.Pocao = 0;
+    for (int i = 0; i < 24; i++) {
+        strcpy(personagem.bolsa.item[i], matriz_pers[i]);
+    }
+    
+
     int opt;
     char textRanking[50];
-
-    mostrar_menu();
-    // loop para menu de navegação
+    
+     // loop para menu de navegação
     do{
-        if(scanf("%d", &opt) != 1){
+        mostrar_menu();
+       
+        
+        if(scanf("%d", &opt) != 1 || opt > 4 || opt < 1){
             while(getchar() != '\n');
-            printf("opcao invalida\n");
             continue;
         }
 
         if(opt == 1){
+            // Lógica para iniciar nova partida
+            manterjogo = 1;
+            ocultar_cur();
+            system("cls");
+            while (manterjogo)
+            {
+                ////////////////////////////////////////////////////////////////////////////////////
+                des_masmorra(salas[salaAtual].mapa, &pos);
+                mov(&pos);
+                Sleep(100);
+                ////////////////////////////////////////////////////////////////////////////////////
+            }
+        }
                     // Lógica para iniciar nova partida
-                    ocultar_cur();
-                    system("cls");
+//                     ocultar_cur();
+//                     system("cls");
 
-                    des_masmorra(salas[salaAtual].mapa, &pos);
-                    while (1)
-                    {
-                        COORD pos_Anterior = pos;
-                        int salaAnterior = salaAtual;
-                        mov(&pos);
-                        if (pos_Anterior.X !=  pos.X || pos_Anterior. Y != pos.Y || salaAnterior != salaAtual)
-                        {
-                            des_masmorra(salas[salaAtual].mapa, &pos);
-                        }
+//                     des_masmorra(salas[salaAtual].mapa, &pos);
+//                     while (1)
+//                     {
+//                         COORD pos_Anterior = pos;
+//                         int salaAnterior = salaAtual;
+//                         mov(&pos);
+//                         if (pos_Anterior.X !=  pos.X || pos_Anterior. Y != pos.Y || salaAnterior != salaAtual)
+//                         {
+//                             des_masmorra(salas[salaAtual].mapa, &pos);
+//                         }
                     
                         
-                        Sleep(100);
-                    }
-                }
+//                         Sleep(100);
+//                     }
+//                 }
 
 
         // opção 3 do menu, mostra o ranking e o submenu

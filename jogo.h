@@ -10,10 +10,30 @@ typedef struct
     char mapa[ALTURA][LARGURA + 1];
     
 }Sala;
+
+typedef struct {
+
+    int Pocao;
+    char item[24][70];
+
+}inventario;
+
+typedef struct {
+    
+    COORD posicao;
+    int barravida, pontos, turno;
+    inventario bolsa;
+
+}jogador;
+
 // Declaração da masmorra e campo de visão
 extern Sala salas[MAX_SALAS];
 extern int salaAtual;
 extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;
+extern int manterjogo;
+extern jogador personagem;
+extern int NumItem, Ctrl;
+
 
 #endif
