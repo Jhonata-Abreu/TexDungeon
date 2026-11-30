@@ -81,6 +81,25 @@ int main()
                 ////////////////////////////////////////////////////////////////////////////////////
             }
         }
+                    // Lógica para iniciar nova partida
+//                     ocultar_cur();
+//                     system("cls");
+
+//                     des_masmorra(salas[salaAtual].mapa, &pos);
+//                     while (1)
+//                     {
+//                         COORD pos_Anterior = pos;
+//                         int salaAnterior = salaAtual;
+//                         mov(&pos);
+//                         if (pos_Anterior.X !=  pos.X || pos_Anterior. Y != pos.Y || salaAnterior != salaAtual)
+//                         {
+//                             des_masmorra(salas[salaAtual].mapa, &pos);
+//                         }
+                    
+                        
+//                         Sleep(100);
+//                     }
+//                 }
 
 
         // opção 3 do menu, mostra o ranking e o submenu
