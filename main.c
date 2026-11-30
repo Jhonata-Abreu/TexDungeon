@@ -10,21 +10,39 @@
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
+jogador personagem;
+
+//Definindo os pontos em que há itens, poções ou armadilhas.
+void verificacao(){
+    //Armadilhas
+    
+    
+
+    //Poções
+    localvida[0][1][5] = 1;
+    controleVida[0][1][5] = 1;
+
+    //Itens
+}
 
 int main()
 {
+    
+    verificacao();
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
     char matriz_pers[24][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa_de_garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco_hidraulico", "Diamante",
-                                  "Desodorante", "Repimboca_da_parafuseta", "Omnitrix", "Cubo magico", "Ponta de lança que eu fiz no Far Cry Primal",
+                                 "Desodorante", "Repimboca_da_parafuseta", "Omnitrix", "Cubo magico", "Ponta de lança que eu fiz no Far Cry Primal",
                                  "GTA IV", "Um Mecanimal de miniatura", "Livro do Stainbrunch", "Bicicleta do Moises", 
                                  "Amolador de facas feitas aos Domingos", "Escudo", "Flexa", "Mousepad da pixau", "Lapiseira de caneta"};
     
     //Inicializa o jogador
-    jogador personagem;
     personagem.barravida = 6;
     personagem.turno = 0;
     personagem.pontos = 0;
     personagem.bolsa.Pocao = 0;
+    for (int i = 0; i < 24; i++) {
+        strcpy(personagem.bolsa.item[i], matriz_pers[i]);
+    }
     
 
     int opt;

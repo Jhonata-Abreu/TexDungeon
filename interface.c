@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<stdlib.h>
 #include <windows.h>
 #include <stdbool.h>
 #include"entidades.h"
@@ -105,15 +106,21 @@ void trocarSala(int *salaAtual, COORD *pos) {
     }
 }
 
+extern jogador personagem;
+
 // Função para desenhar a masmorra
 void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
 {
+    SetConsoleOutputCP(65001);
+    
     int i, j;
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
     COORD coord = {0, 0};
     SetConsoleCursorPosition(hsaid,coord);//Coloca a saida do console no canto superior esquerdo do console
 
     atualizarVisao(); // Atualiza o campo de visão antes de desenhar a masmorra
+
+    int jaRealizado;
 
     for(i = 0; i < ALTURA; i++ )
     {
@@ -125,16 +132,70 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
             else if (i == pos->Y && j == pos->X)
             {
                 printf("@");
+
+                //Se o player estiver em uma armadilha
+                if (armadilhas[salaAtual][i][j] == 1 && controleArmadilha[salaAtual][i][j] == 1) {
+                    controleArmadilha[salaAtual][i][j] = 2;
+                    personagem.barravida -= 2;
+                    jaRealizado = 3;    
+                }
+
+                //Se estiver em uma poção
+                if (localvida[salaAtual][i][j] == 1 && controleVida[salaAtual][i][j] == 1) {
+                    controleVida[salaAtual][i][j] = 2;
+                    personagem.bolsa.Pocao += 2;
+                    
+                } else if (controleVida[salaAtual][i][j] == 2) {
+                    jaRealizado = 2;
+                }
+
+                //Se estiver em um item
+
+
             }
             else
             {
+                if (salas[salaAtual].mapa[i][j] == 'c') {
+                    printf("■");
+                    continue;
+                }
+                
+                if (salas[salaAtual].mapa[i][j] == 'v') {
+                    printf("♥");
+                    continue;
+                }
+
+                if (salas[salaAtual].mapa[i][j] == 'A' && controleArmadilha[salaAtual][i][j] == 1) {
+                    printf(".");
+                    continue;
+                }
+                
                 printf("%c", salas[salaAtual].mapa[i][j]);
             }
             
         }
         printf("\n");
     }
-    printf("\nUse as teclas W, A, S e D para se movimentar. Pressione ESC para sair.\n");
+    printf("\nUse as teclas W, A, S e D para se movimentar.Pressione F para usar poções. Pressione ESC para sair.\n");
+    printf("INFOS:\n");
+    if (jaRealizado == 1) {
+        printf("Esse item já foi pego.\n");
+        system("pause"); //Para não ficar piscando sem parar
+        system("cls"); //Para limpar a mesnagem apos a pessoa sair de cima do item/poção/armadilha
+
+    } else if (jaRealizado == 2) {
+        printf("Essa poção já foi pega.\n");
+        system("pause");
+        system("cls");
+
+    } else if (jaRealizado == 3) {
+        printf("Você levou 2 de dano\n");
+        system("pause");
+        system("cls");
+
+    } 
+    
+    
 }
 
 // Função para ocultar o cursor do console

@@ -33,5 +33,5 @@ typedef struct {
 }jogador;
 
 
-                        
+
 #endif
