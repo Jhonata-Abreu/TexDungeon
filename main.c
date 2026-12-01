@@ -112,7 +112,7 @@ int main()
 
             }
 
-            while (fscanf(save, "%d %d %d %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual) != EOF)
+            while (fscanf(save, "%d %d %d %d %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
             {
                 manterjogo = 1;
                 ocultar_cur();

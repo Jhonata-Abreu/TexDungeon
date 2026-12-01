@@ -202,6 +202,7 @@ void mov(COORD *pos)
             fprintf(save, "%d\n", personagem.barravida);
             fprintf(save, "%d\n", personagem.bolsa.Pocao);
             fprintf(save, "%d\n", salaAtual);
+            fprintf(save, "%d\n", NumItem);
 
             fclose(save);
         }
@@ -214,6 +215,7 @@ void mov(COORD *pos)
         salaAtual = 0;
         pos->X = 1;
         pos->Y = 1;
+        NumItem = 0;
     } 
 
     if (GetAsyncKeyState('F') & 0x8000) {
