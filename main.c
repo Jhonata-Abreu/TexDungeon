@@ -101,7 +101,36 @@ int main()
 //                     }
 //                 }
 
+        //opção 3 do menu, recarrega o jogo salvo
+        if (opt == 2)
+        {
+            FILE* save;
+            save = fopen("saves.txt", "r");
+            if (save == NULL)
+            {
+                printf("erro ao abrir o save ou save inexistente\n");
 
+            }
+
+            while (fscanf(save, "%d %d %d %d %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
+            {
+                manterjogo = 1;
+                ocultar_cur();
+                system("cls");
+                while (manterjogo)
+                {
+                    ////////////////////////////////////////////////////////////////////////////////////
+                    des_masmorra(salas[salaAtual].mapa, &pos);
+                    mov(&pos);
+                    Sleep(100);
+                    ////////////////////////////////////////////////////////////////////////////////////
+                }
+            }
+            
+            fclose(save);
+            
+        }
+        
         // opção 3 do menu, mostra o ranking e o submenu
         if(opt == 3){
             mostrar_ranking(textRanking); // Chama a função mostrar_ranking com um parametro string
