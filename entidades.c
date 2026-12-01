@@ -190,7 +190,7 @@ void mov(COORD *pos)
     if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) { // Sai do jogo se a tecla ESC for pressionada
         printf("deseja salvar o jogo ?");
         scanf(" %c", &salvar);
-        if (salvar == 's' || salvar == 'S')
+        if (salvar == 's' || salvar == 'S') //salva o jogo em um arquivo txt
         {
             FILE* save;
             save = fopen("saves.txt", "w");
@@ -201,10 +201,12 @@ void mov(COORD *pos)
             fprintf(save, "%d\n", personagem.turno);
             fprintf(save, "%d\n", personagem.barravida);
             fprintf(save, "%d\n", personagem.bolsa.Pocao);
+            fprintf(save, "%d\n", salaAtual);
 
             fclose(save);
         }
         manterjogo = 0;
+        //reinicialização das variaveis
         personagem.barravida = 7;
         personagem.pontos = 0;
         personagem.bolsa.Pocao = 0;
