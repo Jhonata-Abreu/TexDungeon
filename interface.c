@@ -129,7 +129,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
             }
             else if (i == pos->Y && j == pos->X)
             {
-                printf("@");
+                printf("⛄");
 
                 //Se o player estiver em uma armadilha
                 if (armadilhas[salaAtual][i][j] == 1 && controleArmadilha[salaAtual][i][j] == 1) {

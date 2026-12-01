@@ -17,6 +17,26 @@ int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], contr
 
 //Definindo os pontos em que há itens, poções ou armadilhas.
 void verificacao(){
+    
+    //////////////////////////////////////////////////SALA 1
+    //Armadilhas
+    armadilhas[0][7][7] = 1;
+    controleArmadilha[0][7][7] = 1;
+    
+
+    //Poções
+    localvida[0][1][5] = 1;
+    controleVida[0][1][5] = 1;
+
+
+    //Itens
+    itens[0][5][22] = 1;
+    controleItem[0][5][22] = 2;
+
+    itens[0][4][41] = 1;
+    controleItem[0][4][41] = 2;
+    
+    //////////////////////////////////////////////////SALA 2
     //Armadilhas
     armadilhas[0][7][7] = 1;
     controleArmadilha[0][7][7] = 1;
@@ -32,6 +52,42 @@ void verificacao(){
 
     itens[0][4][41] = 1;
     controleItem[0][4][41] = 2;
+    
+    //////////////////////////////////////////////////SALA 3
+    //Armadilhas
+    armadilhas[0][7][7] = 1;
+    controleArmadilha[0][7][7] = 1;
+    
+
+    //Poções
+    localvida[0][1][5] = 1;
+    controleVida[0][1][5] = 1;
+
+    //Itens
+    itens[0][5][22] = 1;
+    controleItem[0][5][22] = 2;
+
+    itens[0][4][41] = 1;
+    controleItem[0][4][41] = 2;
+    
+    //////////////////////////////////////////////////SALA 4
+    //Armadilhas
+    armadilhas[0][7][7] = 1;
+    controleArmadilha[0][7][7] = 1;
+    
+
+    //Poções
+    localvida[0][1][5] = 1;
+    controleVida[0][1][5] = 1;
+
+    //Itens
+    itens[0][5][22] = 1;
+    controleItem[0][5][22] = 2;
+
+    itens[0][4][41] = 1;
+    controleItem[0][4][41] = 2;
+
+
 }
 
 int main()
