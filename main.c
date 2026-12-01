@@ -401,27 +401,7 @@ int main()
                 ////////////////////////////////////////////////////////////////////////////////////
             }
         }
-                    // Lógica para iniciar nova partida
-//                     ocultar_cur();
-//                     system("cls");
-
-//                     des_masmorra(salas[salaAtual].mapa, &pos);
-//                     while (1)
-//                     {
-//                         COORD pos_Anterior = pos;
-//                         int salaAnterior = salaAtual;
-//                         mov(&pos);
-//                         if (pos_Anterior.X !=  pos.X || pos_Anterior. Y != pos.Y || salaAnterior != salaAtual)
-//                         {
-//                             des_masmorra(salas[salaAtual].mapa, &pos);
-//                         }
-                    
-                        
-//                         Sleep(100);
-//                     }
-//                 }
-
-        //opção 3 do menu, recarrega o jogo salvo
+        //opção 2 do menu, recarrega o jogo salvo
         if (opt == 2)
         {
             FILE* save;
@@ -454,7 +434,6 @@ int main()
         // opção 3 do menu, mostra o ranking e o submenu
         if(opt == 3){
             mostrar_ranking(textRanking); // Chama a função mostrar_ranking com um parametro string
-            mostrar_subMenu();
             if(scanf("%d", &opt) != 1){
                 while(getchar() != '\n');
                 printf("opcao invalida\n");
