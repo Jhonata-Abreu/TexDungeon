@@ -368,7 +368,7 @@ int main()
     personagem.barravida = 7;
     personagem.turno = 0;
     personagem.pontos = 0;
-    personagem.bolsa.Pocao = 0;
+    personagem.bolsa.Pocao = 50;
     for (int i = 0; i < 24; i++) {
         strcpy(personagem.bolsa.item[i], matriz_pers[i]);
     }
@@ -451,7 +451,7 @@ int main()
         printf("Você morreu, mais cuidado com as armadilhas\n");
         printf("Turnos jogados: %d\n", personagem.turno);
         printf("Itens coletados: %d\n", (NumItem + 1));
-        printf("Pontos obtidos: %d\n", personagem.pontos);
+        printf("Pontos obtidos: %d", personagem.pontos);
     
     } else if (ganhar_perder == 1) {
         
@@ -489,7 +489,7 @@ int main()
     }
     printf("\n");
     
-    printf("Jogo encerrado.\n");
+    printf("\nJogo encerrado.\n");
 
 
     return 0;

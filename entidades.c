@@ -263,7 +263,7 @@ void mov(COORD *pos)
             printf("Num %d: %s", i + 1, personagem.bolsa.item[i]);
 
             if (pular_linha == 0) {
-                printf("\t\t");
+                printf("\t");
                 pular_linha = 1;
 
             } else {
