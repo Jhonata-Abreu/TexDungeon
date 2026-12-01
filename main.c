@@ -263,20 +263,91 @@ void verificacao(){
     
     //////////////////////////////////////////////////SALA 4
     //Armadilhas
-    armadilhas[0][7][7] = 1;
-    controleArmadilha[0][7][7] = 1;
-    
+    armadilhas[3][2][25] = 1;
+    controleArmadilha[3][2][25] = 1;
+
+    armadilhas[3][9][10] = 1;
+    controleArmadilha[3][9][10] = 1;
+
+    armadilhas[3][9][12] = 1;
+    controleArmadilha[3][9][12] = 1;
+
+    armadilhas[3][9][37] = 1;
+    controleArmadilha[3][9][37] = 1;
+
+    armadilhas[3][9][39] = 1;
+    controleArmadilha[3][9][39] = 1;
+
+    armadilhas[3][14][2] = 1;
+    controleArmadilha[3][14][2] = 1;
+
+    armadilhas[3][14][21] = 1;
+    controleArmadilha[3][14][21] = 1;
+
+    armadilhas[3][14][22] = 1;
+    controleArmadilha[3][14][22] = 1;
+
+    armadilhas[3][19][20] = 1;
+    controleArmadilha[3][19][20] = 1;
+
+    armadilhas[3][22][12] = 1;
+    controleArmadilha[3][22][12] = 1;
+
+    armadilhas[3][24][5] = 1;
+    controleArmadilha[3][24][5] = 1;
+
+    armadilhas[3][28][23] = 1;
+    controleArmadilha[3][28][23] = 1;
+
+    armadilhas[3][28][25] = 1;
+    controleArmadilha[3][28][25] = 1;
+
+    armadilhas[3][28][46] = 1;
+    controleArmadilha[3][28][46] = 1;
 
     //Poções
-    localvida[0][1][5] = 1;
-    controleVida[0][1][5] = 1;
+    localvida[3][4][47] = 1;
+    controleVida[3][4][47] = 1;
+
+    localvida[3][5][24] = 1;
+    controleVida[3][5][24] = 1;
+
+    localvida[3][8][25] = 1;
+    controleVida[3][8][25] = 1;
+
+    localvida[3][14][3] = 1;
+    controleVida[3][14][3] = 1;
+
+    localvida[3][16][30] = 1;
+    controleVida[3][16][30] = 1;
+
+    localvida[3][22][19] = 1;
+    controleVida[3][22][19] = 1;
+
+    localvida[3][25][4] = 1;
+    controleVida[3][25][4] = 1;
+
+    localvida[3][26][43] = 1;
+    controleVida[3][26][43] = 1;
 
     //Itens
-    itens[0][5][22] = 1;
-    controleItem[0][5][22] = 2;
+    itens[3][1][1] = 1;
+    controleItem[3][1][1] = 1;
 
-    itens[0][4][41] = 1;
-    controleItem[0][4][41] = 2;
+    itens[3][5][26] = 1;
+    controleItem[3][5][26] = 1;
+
+    itens[3][9][4] = 1;
+    controleItem[3][9][4] = 1;
+
+    itens[3][16][19] = 1;
+    controleItem[3][16][19] = 1;
+
+    itens[3][19][23] = 1;
+    controleItem[3][19][23] = 1;
+
+    itens[3][28][24] = 1;
+    controleItem[3][28][24] = 1;
 
 
 }
