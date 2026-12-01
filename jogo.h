@@ -33,7 +33,7 @@ extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;
 extern int manterjogo;
 extern jogador personagem;
-extern int NumItem, Ctrl;
+extern int NumItem, Ctrl, ganhar_perder;
 
 
 #endif

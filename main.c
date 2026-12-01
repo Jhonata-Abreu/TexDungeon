@@ -11,7 +11,7 @@
 */
 
 jogador personagem;
-int manterjogo, NumItem = -1, Ctrl;
+int manterjogo, NumItem = -1, Ctrl, ganhar_perder = -1;
 int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 
@@ -76,8 +76,8 @@ void verificacao(){
     localvida[0][18][38] = 1;
     controleVida[0][18][38] = 1;
     
-    localvida[0][28][48] = 1;
-    controleVida[0][28][48] = 1;
+    localvida[0][22][27] = 1;
+    controleVida[0][22][27] = 1;
 
     //Itens
     itens[0][5][22] = 1;
@@ -97,6 +97,9 @@ void verificacao(){
 
     itens[0][28][1] = 1;
     controleItem[0][28][1] = 1;
+    
+    itens[0][28][48] = 1;
+    controleItem[0][28][48] = 1;
     
     //////////////////////////////////////////////////SALA 2
     //Armadilhas
@@ -349,7 +352,6 @@ void verificacao(){
     itens[3][28][24] = 1;
     controleItem[3][28][24] = 1;
 
-
 }
 
 int main()
@@ -366,7 +368,7 @@ int main()
     personagem.barravida = 7;
     personagem.turno = 0;
     personagem.pontos = 0;
-    personagem.bolsa.Pocao = 49;
+    personagem.bolsa.Pocao = 0;
     for (int i = 0; i < 24; i++) {
         strcpy(personagem.bolsa.item[i], matriz_pers[i]);
     }
@@ -434,10 +436,61 @@ int main()
             }
             
         }
+
+        if (ganhar_perder == 0 || ganhar_perder == 1) {
+            opt = 4;
+        }
+        
     }while(opt != 4);
+    
+    system("cls");
+    personagem.pontos = (( ((NumItem + 1) * 40) - (personagem.turno/5) ) + (personagem.bolsa.Pocao * 20));
+    int pontos;
+    
+    if (ganhar_perder == 0) {
+        printf("Você morreu, mais cuidado com as armadilhas\n");
+        printf("Turnos jogados: %d\n", personagem.turno);
+        printf("Itens coletados: %d\n", (NumItem + 1));
+        printf("Pontos obtidos: %d\n", personagem.pontos);
+    
+    } else if (ganhar_perder == 1) {
+        
+        int estrelas = 0;
+        printf("Você chegou ao fim, meus parabens\n");
+        printf("Turnos jogados: %d\n", personagem.turno);
+        printf("Pontos obtidos: %d\n", personagem.pontos);
+        printf("Itens coletados: %d\n", (NumItem + 1));
+        printf("Estrelas obtidas:\n ");
+
+        //Condições para ganhar estrelas
+        if ((NumItem + 1) == 13) {
+            estrelas++;
+        }
+        
+        if (personagem.turno <= 2700) {
+            estrelas++;
+        }
+        
+        if (personagem.pontos >= 460) {
+            //Se a pessoa pegar os 25 itens, ela fica com 1000 pontos, se chegar no fim antes dos 2700 turnos, consegue a ultima estrela. Pois precisa de 460 
+            //Talvez alguns itens a menos, já que cada poção vale 20 pontos( Itens valem 40)
+            estrelas++;
+        }
+        
+        if (estrelas == 0) {
+            printf("☆ ☆ ☆");
+        } else {
+            for (int i = 0; i < estrelas; i++) {
+                printf("★ ");
+            }
+            
+        }
+        
+    }
+    printf("\n");
+    
     printf("Jogo encerrado.\n");
 
-    //Vitoria ★
-    //Derrota ☆
+
     return 0;
 }

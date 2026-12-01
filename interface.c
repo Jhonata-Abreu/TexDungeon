@@ -136,7 +136,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 if (armadilhas[salaAtual][i][j] == 1 && controleArmadilha[salaAtual][i][j] == 1) {
                     controleArmadilha[salaAtual][i][j] = 2;
                     personagem.barravida -= 2;
-                    jaRealizado = 3;    
+                    jaRealizado = 3;  
 
                 }
 
@@ -198,7 +198,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
         if (Ctrl == 1)
         {
             printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]);
-            Sleep(2000);
+            Sleep(1500);
             Ctrl = 0;
             system("pause"); 
             system("cls");
