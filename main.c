@@ -11,7 +11,7 @@
 */
 
 jogador personagem;
-int manterjogo, NumItem = 0, Ctrl;
+int manterjogo, NumItem = -1, Ctrl;
 int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 
@@ -39,10 +39,10 @@ int main()
     
     verificacao();
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
-    char matriz_pers[24][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa_de_garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco_hidraulico",
-                                 "Desodorante", "Repimboca_da_parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
-                                 "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "Diamante",
-                                 "Escudo", "Flexa", "Mousepad da pixau", "Lapiseira de caneta", "Ponta de lança que eu fiz no Far Cry Primal"};
+    char matriz_pers[24][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
+                                 "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
+                                 "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "PC de Fortnite",
+                                 "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Ponta de lança que eu fiz no Far Cry Primal"};
     
     //Inicializa o jogador
     personagem.barravida = 7;
