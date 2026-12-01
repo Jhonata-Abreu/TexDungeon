@@ -166,7 +166,8 @@ void mov(COORD *pos)
 {
     int valida_turno = 0;
     int n_posx = pos->X;
-    int n_posy = pos->Y; 
+    int n_posy = pos->Y;
+    char salvar;
 
     // Verifica se as teclas A, D, W ou S foram pressionadas e atualiza a posição do personagem
     if (GetAsyncKeyState('A') & 0x8000){  
@@ -187,6 +188,22 @@ void mov(COORD *pos)
         valida_turno = 1;
     }
     if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) { // Sai do jogo se a tecla ESC for pressionada
+        /*
+        printf("deseja salvar o jogo ?");
+        scanf(" %c", &salvar);
+        if (salvar == 's' || salvar == 'S')
+        {
+            FILE* save;
+            save = fopen("saves.txt", "w");
+            fputc(n_posx, save);
+            fputc(n_posy, save);
+            fputc(salaAtual, save);
+            fputc(personagem.barravida, save);
+            fputc(personagem.pontos, save);
+            fputc(personagem.turno, save);
+            fclose(save);
+        }
+        */
         manterjogo = 0;
     } 
 
@@ -248,5 +265,4 @@ void mov(COORD *pos)
     
     trocarSala(&salaAtual, pos); // Verifica se o jogador está em uma porta e troca de sala se necessário
     
-
 }
