@@ -7,7 +7,6 @@
 
 // Funções de interface do menu e ranking
 void mostrar_menu(void);
-void mostrar_subMenu(void);
 void mostrar_ranking(const char *txtRanking);
 
 // Funções para desenhar a masmorra e atualizar o campo de visão
