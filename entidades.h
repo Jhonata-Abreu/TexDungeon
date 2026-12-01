@@ -20,13 +20,4 @@ vai ser alterada de 0 para 1. Com isso, se a pessoa passar novamente por aquele 
 (ou que o item/poção já foi pego) 
 */
 
-/*
-preciso que seja salvo
-
-salaAtual
-jogador personagem;
-int NumItem
-
-*/
-
 #endif
