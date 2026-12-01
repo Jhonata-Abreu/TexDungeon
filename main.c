@@ -81,39 +81,93 @@ void verificacao(){
 
     //Itens
     itens[0][5][22] = 1;
-    controleItem[0][5][22] = 2;
+    controleItem[0][5][22] = 1;
 
     itens[0][4][41] = 1;
-    controleItem[0][4][41] = 2;
+    controleItem[0][4][41] = 1;
 
     itens[0][8][22] = 1;
-    controleItem[0][8][22] = 2;
+    controleItem[0][8][22] = 1;
 
     itens[0][11][34] = 1;
-    controleItem[0][11][34] = 2;
+    controleItem[0][11][34] = 1;
 
     itens[0][20][5] = 1;
-    controleItem[0][20][5] = 2;
+    controleItem[0][20][5] = 1;
 
     itens[0][28][1] = 1;
-    controleItem[0][28][1] = 2;
+    controleItem[0][28][1] = 1;
     
     //////////////////////////////////////////////////SALA 2
     //Armadilhas
-    armadilhas[0][7][7] = 1;
-    controleArmadilha[0][7][7] = 1;
+    armadilhas[1][3][24] = 1;
+    controleArmadilha[1][3][24] = 1;
+
+    armadilhas[1][3][26] = 1;
+    controleArmadilha[1][3][26] = 1;
+
+    armadilhas[1][7][39] = 1;
+    controleArmadilha[1][7][39] = 1;
+
+    armadilhas[1][7][40] = 1;
+    controleArmadilha[1][7][40] = 1;
+
+    armadilhas[1][10][8] = 1;
+    controleArmadilha[1][10][8] = 1;
+
+    armadilhas[1][12][24] = 1;
+    controleArmadilha[1][12][24] = 1;
+
+    armadilhas[1][19][25] = 1;
+    controleArmadilha[1][19][25] = 1;
+
+    armadilhas[1][20][44] = 1;
+    controleArmadilha[1][20][44] = 1;
+
+    armadilhas[1][22][4] = 1;
+    controleArmadilha[1][22][4] = 1;
+
+    armadilhas[1][28][6] = 1;
+    controleArmadilha[1][28][6] = 1;
     
 
     //Poções
-    localvida[0][1][5] = 1;
-    controleVida[0][1][5] = 1;
+    localvida[1][4][45] = 1;
+    controleVida[1][4][45] = 1;
+
+    localvida[1][8][8] = 1;
+    controleVida[1][8][8] = 1;
+
+    localvida[1][17][32] = 1;
+    controleVida[1][17][32] = 1;
+
+    localvida[1][20][42] = 1;
+    controleVida[1][20][42] = 1;
+
+    localvida[1][20][8] = 1;
+    controleVida[1][20][8] = 1;
+
+    localvida[1][27][34] = 1;
+    controleVida[1][27][34] = 1;
 
     //Itens
-    itens[0][5][22] = 1;
-    controleItem[0][5][22] = 2;
+    itens[1][1][25] = 1;
+    controleItem[1][1][25] = 1;
 
-    itens[0][4][41] = 1;
-    controleItem[0][4][41] = 2;
+    itens[1][5][7] = 1;
+    controleItem[1][5][7] = 1;
+
+    itens[1][11][5] = 1;
+    controleItem[1][11][5] = 1;
+
+    itens[1][12][25] = 1;
+    controleItem[1][12][25] = 1;
+
+    itens[1][16][25] = 1;
+    controleItem[1][16][25] = 1;
+
+    itens[1][28][9] = 1;
+    controleItem[1][28][9] = 1;
     
     //////////////////////////////////////////////////SALA 3
     //Armadilhas
@@ -160,7 +214,7 @@ int main()
     char matriz_pers[24][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
                                  "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
                                  "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "PC de Fortnite",
-                                 "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Ponta de lança que eu fiz no Far Cry Primal"};
+                                 "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Chapéu do Seu Madruga","Ponta de lança que eu fiz no Far Cry Primal"};
     
     //Inicializa o jogador
     personagem.barravida = 7;
@@ -237,5 +291,7 @@ int main()
     }while(opt != 4);
     printf("Jogo encerrado.\n");
 
+    //Vitoria ★
+    //Derrota ☆
     return 0;
 }

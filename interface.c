@@ -129,6 +129,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
             }
             else if (i == pos->Y && j == pos->X)
             {
+                //Opções de personagem ⛄ ⚓ ⛴ ⛑ ♿ ♞ ♜ ♛ ♚ ☭ ☎ ☢ ☣
                 printf("☭");
 
                 //Se o player estiver em uma armadilha
@@ -149,12 +150,12 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 }
 
                 //Se estiver em um item
-                if (itens[salaAtual][i][j] == 1 && controleItem[salaAtual][i][j] == 2) {
-                    controleItem[salaAtual][i][j] = 1;
+                if (itens[salaAtual][i][j] == 1 && controleItem[salaAtual][i][j] == 1) {
+                    controleItem[salaAtual][i][j] = 2;
                     NumItem++;
                     Ctrl = 1;
                     
-                } else if (controleItem[salaAtual][i][j] == 1) {
+                } else if (controleItem[salaAtual][i][j] == 2) {
                     jaRealizado = 1;
                 }
 
