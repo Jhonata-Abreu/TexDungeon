@@ -6,7 +6,7 @@
 #include"jogo.h"
 
 /*
-    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 main.c interface.c entidades.c -o app.exe
+    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 -Wall -Wextra -pedantic main.c interface.c entidades.c -o app.exe
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
