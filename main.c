@@ -20,14 +20,64 @@ void verificacao(){
     
     //////////////////////////////////////////////////SALA 1
     //Armadilhas
+
+    armadilhas[0][25][27] = 1;
+    controleArmadilha[0][25][27] = 1;
+
+    armadilhas[0][25][26] = 1;
+    controleArmadilha[0][25][26] = 1;
+
+    armadilhas[0][19][27] = 1;
+    controleArmadilha[0][19][27] = 1;
+
+    armadilhas[0][19][26] = 1;
+    controleArmadilha[0][19][26] = 1;
+
+    armadilhas[0][22][1] = 1;
+    controleArmadilha[0][22][1] = 1;
+
     armadilhas[0][7][7] = 1;
     controleArmadilha[0][7][7] = 1;
-    
 
+    armadilhas[0][12][34] = 1;
+    controleArmadilha[0][12][34] = 1;
+
+    armadilhas[0][14][14] = 1;
+    controleArmadilha[0][14][14] = 1;
+
+    armadilhas[0][23][42] = 1;
+    controleArmadilha[0][23][42] = 1;
+
+    armadilhas[0][7][46] = 1;
+    controleArmadilha[0][7][46] = 1;
+
+    armadilhas[0][27][16] = 1;
+    controleArmadilha[0][27][16] = 1;
+
+    armadilhas[0][15][3] = 1;
+    controleArmadilha[0][15][3] = 1;
+    
     //Poções
     localvida[0][1][5] = 1;
     controleVida[0][1][5] = 1;
 
+    localvida[0][11][9] = 1;
+    controleVida[0][11][9] = 1;
+
+    localvida[0][6][44] = 1;
+    controleVida[0][6][44] = 1;
+
+    localvida[0][15][48] = 1;
+    controleVida[0][15][48] = 1;
+
+    localvida[0][13][3] = 1;
+    controleVida[0][13][3] = 1;
+
+    localvida[0][18][38] = 1;
+    controleVida[0][18][38] = 1;
+    
+    localvida[0][28][48] = 1;
+    controleVida[0][28][48] = 1;
 
     //Itens
     itens[0][5][22] = 1;
@@ -35,6 +85,18 @@ void verificacao(){
 
     itens[0][4][41] = 1;
     controleItem[0][4][41] = 2;
+
+    itens[0][8][22] = 1;
+    controleItem[0][8][22] = 2;
+
+    itens[0][11][34] = 1;
+    controleItem[0][11][34] = 2;
+
+    itens[0][20][5] = 1;
+    controleItem[0][20][5] = 2;
+
+    itens[0][28][1] = 1;
+    controleItem[0][28][1] = 2;
     
     //////////////////////////////////////////////////SALA 2
     //Armadilhas
@@ -104,7 +166,7 @@ int main()
     personagem.barravida = 7;
     personagem.turno = 0;
     personagem.pontos = 0;
-    personagem.bolsa.Pocao = 0;
+    personagem.bolsa.Pocao = 49;
     for (int i = 0; i < 24; i++) {
         strcpy(personagem.bolsa.item[i], matriz_pers[i]);
     }
