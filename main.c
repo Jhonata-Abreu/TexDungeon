@@ -437,12 +437,7 @@ int main()
             if(scanf("%d", &opt) != 1){
                 while(getchar() != '\n');
                 printf("opcao invalida\n");
-                }
-            if(opt == 1){
-                mostrar_menu();
-                continue;
-            }
-            
+                }            
         }
 
         if (ganhar_perder == 0 || ganhar_perder == 1) {
