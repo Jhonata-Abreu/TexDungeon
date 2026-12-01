@@ -368,7 +368,7 @@ int main()
     personagem.barravida = 7;
     personagem.turno = 0;
     personagem.pontos = 0;
-    personagem.bolsa.Pocao = 50;
+    personagem.bolsa.Pocao = 0;
     for (int i = 0; i < 24; i++) {
         strcpy(personagem.bolsa.item[i], matriz_pers[i]);
     }
