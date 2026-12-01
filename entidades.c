@@ -188,23 +188,30 @@ void mov(COORD *pos)
         valida_turno = 1;
     }
     if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) { // Sai do jogo se a tecla ESC for pressionada
-        /*
         printf("deseja salvar o jogo ?");
         scanf(" %c", &salvar);
         if (salvar == 's' || salvar == 'S')
         {
             FILE* save;
             save = fopen("saves.txt", "w");
-            fputc(n_posx, save);
-            fputc(n_posy, save);
-            fputc(salaAtual, save);
-            fputc(personagem.barravida, save);
-            fputc(personagem.pontos, save);
-            fputc(personagem.turno, save);
+            fprintf(save, "%d\n", n_posx);
+            fprintf(save, "%d\n", n_posy);
+            fprintf(save, "%d\n", personagem.pontos);
+            fprintf(save, "%d\n", personagem.posicao);
+            fprintf(save, "%d\n", personagem.turno);
+            fprintf(save, "%d\n", personagem.barravida);
+            fprintf(save, "%d\n", personagem.bolsa.Pocao);
+
             fclose(save);
         }
-        */
         manterjogo = 0;
+        personagem.barravida = 7;
+        personagem.pontos = 0;
+        personagem.bolsa.Pocao = 0;
+        personagem.turno = 0;
+        salaAtual = 0;
+        pos->X = 1;
+        pos->Y = 1;
     } 
 
     if (GetAsyncKeyState('F') & 0x8000) {
