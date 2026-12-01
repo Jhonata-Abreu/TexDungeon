@@ -171,20 +171,95 @@ void verificacao(){
     
     //////////////////////////////////////////////////SALA 3
     //Armadilhas
-    armadilhas[0][7][7] = 1;
-    controleArmadilha[0][7][7] = 1;
+    armadilhas[2][4][38] = 1;
+    controleArmadilha[2][4][38] = 1;
+
+    armadilhas[2][5][37] = 1;
+    controleArmadilha[2][5][37] = 1;
+
+    armadilhas[2][5][38] = 1;
+    controleArmadilha[2][5][38] = 1;
+
+    armadilhas[2][7][7] = 1;
+    controleArmadilha[2][7][7] = 1;
+ 
+    armadilhas[2][7][10] = 1;
+    controleArmadilha[2][7][10] = 1;
+ 
+    armadilhas[2][9][6] = 1;
+    controleArmadilha[2][9][6] = 1;
+ 
+    armadilhas[2][12][41] = 1;
+    controleArmadilha[2][12][41] = 1;
+
+    armadilhas[2][15][3] = 1;
+    controleArmadilha[2][15][3] = 1;
+
+    armadilhas[2][18][25] = 1;
+    controleArmadilha[2][18][25] = 1;
+
+    armadilhas[2][23][17] = 1;
+    controleArmadilha[2][23][17] = 1;
+
+    armadilhas[2][23][18] = 1;
+    controleArmadilha[2][23][18] = 1;
+
+    armadilhas[2][23][31] = 1;
+    controleArmadilha[2][23][31] = 1;
+
+    armadilhas[2][23][34] = 1;
+    controleArmadilha[2][23][34] = 1;
+
+    armadilhas[2][27][47] = 1;
+    controleArmadilha[2][27][47] = 1;
     
 
     //Poções
-    localvida[0][1][5] = 1;
-    controleVida[0][1][5] = 1;
+    localvida[2][3][25] = 1;
+    controleVida[2][3][25] = 1;
+
+    localvida[2][8][1] = 1;
+    controleVida[2][8][1] = 1;
+
+    localvida[2][12][34] = 1;
+    controleVida[2][12][34] = 1;
+
+    localvida[2][8][25] = 1;
+    controleVida[2][8][25] = 1;
+ 
+    localvida[2][15][4] = 1;
+    controleVida[2][15][4] = 1;
+ 
+    localvida[2][21][37] = 1;
+    controleVida[2][21][37] = 1;
+
+    localvida[2][26][25] = 1;
+    controleVida[2][26][25] = 1;
+
+    localvida[2][27][2] = 1;
+    controleVida[2][27][2] = 1;
+
+    localvida[2][4][37] = 1;//Pegadinha
+    controleVida[2][4][37] = 1;//Pegadinha
 
     //Itens
-    itens[0][5][22] = 1;
-    controleItem[0][5][22] = 2;
+    itens[2][1][1] = 1;
+    controleItem[2][1][1] = 1;
 
-    itens[0][4][41] = 1;
-    controleItem[0][4][41] = 2;
+    itens[2][4][45] = 1;
+    controleItem[2][4][45] = 1;
+
+    itens[2][12][25] = 1;
+    controleItem[2][12][25] = 1;
+
+    itens[2][19][25] = 1;
+    controleItem[2][19][25] = 1;
+
+    itens[2][21][13] = 1;
+    controleItem[2][21][13] = 1;
+
+    itens[2][28][48] = 1;
+    controleItem[2][28][48] = 1;
     
     //////////////////////////////////////////////////SALA 4
     //Armadilhas
@@ -211,7 +286,7 @@ int main()
     
     verificacao();
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
-    char matriz_pers[24][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
+    char matriz_pers[25][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
                                  "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
                                  "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "PC de Fortnite",
                                  "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Chapéu do Seu Madruga","Ponta de lança que eu fiz no Far Cry Primal"};

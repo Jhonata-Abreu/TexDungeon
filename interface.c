@@ -129,7 +129,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
             }
             else if (i == pos->Y && j == pos->X)
             {
-                //Opções de personagem ⛄ ⚓ ⛴ ⛑ ♿ ♞ ♜ ♛ ♚ ☭ ☎ ☢ ☣
+                //Opções de personagem ⛄ ⚓ ⛴ ⛑ ♿ ♞ ♜ ♛ ♚ ☭ ☎ ☢ ☣ ☻
                 printf("☭");
 
                 //Se o player estiver em uma armadilha
