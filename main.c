@@ -4,73 +4,50 @@
 #include"interface.h"
 #include"entidades.h"
 #include"jogo.h"
-
+//-Wall -Wextra -pedantic
 /*
-    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 -Wall -Wextra -pedantic main.c interface.c entidades.c -o app.exe
+    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11  main.c interface.c entidades.c -o app.exe
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
 jogador personagem;
-int manterjogo, NumItem = -1, Ctrl, ganhar_perder = -1;
+int manterjogo, NumItem = -1, ganhar_perder = -1;
+int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 
-//Definindo os pontos em que há itens, poções ou armadilhas.
-void verificacao(){
-    
-    //////////////////////////////////////////////////SALA 1
-    //Armadilhas
-    controleArmadilha[0][25][27] = 1;
-    controleArmadilha[0][25][26] = 1;
-    controleArmadilha[0][19][27] = 1;
-    controleArmadilha[0][19][26] = 1;
-    controleArmadilha[0][22][1] = 1;
-    controleArmadilha[0][7][7] = 1;
-    controleArmadilha[0][12][34] = 1;
-    controleArmadilha[0][14][14] = 1;
-    controleArmadilha[0][23][42] = 1;
-    controleArmadilha[0][7][46] = 1;
-    controleArmadilha[0][27][16] = 1;
-    controleArmadilha[0][15][3] = 1;
-    
-    //Poçõe
-    controleVida[0][1][5] = 1;
-    controleVida[0][11][9] = 1;
-    controleVida[0][6][44] = 1;
-    controleVida[0][15][48] = 1;
-    controleVida[0][13][3] = 1;
-    controleVida[0][18][38] = 1;
-    controleVida[0][22][27] = 1;
+typedef struct {
+    int sala;
+    int linha;
+    int coluna;
+} PosicaoSala;
 
-    //Iten
-    controleItem[0][5][22] = 1;
-    controleItem[0][4][41] = 1;
-    controleItem[0][8][22] = 1;
-    controleItem[0][11][34] = 1;
-    controleItem[0][20][5] = 1;
-    controleItem[0][28][1] = 1;
-    controleItem[0][28][48] = 1;
-    
-    //////////////////////////////////////////////////SALA 2
-    //Armadilhas
-    controleArmadilha[1][3][24] = 1;
-    controleArmadilha[1][3][26] = 1;
-    controleArmadilha[1][7][39] = 1;
-    controleArmadilha[1][7][40] = 1;
-    controleArmadilha[1][10][8] = 1;
-    controleArmadilha[1][12][24] = 1;
-    controleArmadilha[1][19][25] = 1;
-    controleArmadilha[1][20][44] = 1;
-    controleArmadilha[1][22][4] = 1;
-    controleArmadilha[1][28][6] = 1;
-    
+static void marcarPosicoes(int mapa[][ALTURA][LARGURA],
+                           int controle[][ALTURA][LARGURA],
+                           const PosicaoSala posicoes[], size_t quantidade)
+{
+    for (size_t i = 0; i < quantidade; i++) {
+        PosicaoSala posicao = posicoes[i];
+        mapa[posicao.sala][posicao.linha][posicao.coluna] = 1;
+        controle[posicao.sala][posicao.linha][posicao.coluna] = 1;
+    }
+}
 
-    //Poções
-    controleVida[1][4][45] = 1;
-    controleVida[1][8][8] = 1;
-    controleVida[1][17][32] = 1;
-    controleVida[1][20][42] = 1;
-    controleVida[1][20][8] = 1;
-    controleVida[1][27][34] = 1;
+void verificacao(void)
+{
+    static const PosicaoSala posicoesArmadilhas[] = {
+        // Sala 1
+        {0, 25, 27},
+        {0, 25, 26},
+        {0, 19, 27},
+        {0, 19, 26},
+        {0, 22, 1},
+        {0, 7, 7},
+        {0, 12, 34},
+        {0, 14, 14},
+        {0, 23, 42},
+        {0, 7, 46},
+        {0, 27, 16},
+        {0, 15, 3},
 
     //Itens
     controleItem[1][1][25] = 1;
@@ -97,16 +74,21 @@ void verificacao(){
     controleArmadilha[2][23][34] = 1;
     controleArmadilha[2][27][47] = 1;
 
-    //Poções
-    controleVida[2][3][25] = 1;
-    controleVida[2][8][1] = 1;
-    controleVida[2][12][34] = 1;
-    controleVida[2][8][25] = 1;
-    controleVida[2][15][4] = 1;
-    controleVida[2][21][37] = 1;
-    controleVida[2][26][25] = 1;
-    controleVida[2][27][2] = 1;
-    controleVida[2][4][37] = 1;//Pegadinha
+        // Sala 3
+        {2, 4, 38},
+        {2, 5, 37},
+        {2, 5, 38},
+        {2, 7, 7},
+        {2, 7, 10},
+        {2, 9, 6},
+        {2, 12, 41},
+        {2, 15, 3},
+        {2, 18, 25},
+        {2, 23, 17},
+        {2, 23, 18},
+        {2, 23, 31},
+        {2, 23, 34},
+        {2, 27, 47},
 
     //Itens
     controleItem[2][1][1] = 1;
@@ -133,15 +115,15 @@ void verificacao(){
     controleArmadilha[3][28][25] = 1;
     controleArmadilha[3][28][46] = 1;
 
-    //Poções
-    controleVida[3][4][47] = 1;
-    controleVida[3][5][24] = 1;
-    controleVida[3][8][25] = 1;
-    controleVida[3][14][3] = 1;
-    controleVida[3][16][30] = 1;
-    controleVida[3][22][19] = 1;
-    controleVida[3][25][4] = 1;
-    controleVida[3][26][43] = 1;
+    static const PosicaoSala posicoesItens[] = {
+        // Sala 1
+        {0, 5, 22},
+        {0, 4, 41},
+        {0, 8, 22},
+        {0, 11, 34},
+        {0, 20, 5},
+        {0, 28, 1},
+        {0, 28, 48},
 
     //Itens
     controleItem[3][1][1] = 1;
@@ -151,25 +133,53 @@ void verificacao(){
     controleItem[3][19][23] = 1;
     controleItem[3][28][24] = 1;
 
+        // Sala 3
+        {2, 1, 1},
+        {2, 4, 45},
+        {2, 12, 25},
+        {2, 19, 25},
+        {2, 21, 13},
+        {2, 28, 48},
+
+        // Sala 4
+        {3, 1, 1},
+        {3, 5, 26},
+        {3, 9, 4},
+        {3, 16, 19},
+        {3, 19, 23},
+        {3, 28, 24},
+    };
+
+    marcarPosicoes(armadilhas, controleArmadilha, posicoesArmadilhas,
+                   sizeof posicoesArmadilhas / sizeof posicoesArmadilhas[0]);
+    marcarPosicoes(localvida, controleVida, posicoesPocoes,
+                   sizeof posicoesPocoes / sizeof posicoesPocoes[0]);
+    marcarPosicoes(itens, controleItem, posicoesItens,
+                   sizeof posicoesItens / sizeof posicoesItens[0]);
 }
 
 int main()
 {
     
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
-    char matriz_pers[25][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
-                                 "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
-                                 "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "PC de Fortnite",
-                                 "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Chapéu do Seu Madruga","Ponta de lança que eu fiz no Far Cry Primal"};
+    static const char nomesItens[][sizeof personagem.bolsa.item[0]] = {
+        "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa",
+        "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
+        "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix",
+        "Cubo magico", "GTA IV", "Um Mecanimal de miniatura", "Livro do Stainbrunch",
+        "Bicicleta do Moises", "Amolador de facas feitas aos Domingos", "PC de Fortnite",
+        "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta",
+        "Chapéu do Seu Madruga", "Ponta de lança que eu fiz no Far Cry Primal"
+    };
+    _Static_assert(sizeof nomesItens == sizeof personagem.bolsa.item,
+                   "A lista de nomes deve preencher o inventario");
     
     //Inicializa o jogador
     personagem.barravida = 7;
     personagem.turno = 0;
     personagem.pontos = 0;
     personagem.bolsa.Pocao = 0;
-    for (int i = 0; i < 24; i++) {
-        strcpy(personagem.bolsa.item[i], matriz_pers[i]);
-    }
+    memcpy(personagem.bolsa.item, nomesItens, sizeof nomesItens);
     
 
     int opt;
@@ -181,7 +191,10 @@ int main()
        
         
         if(scanf("%d", &opt) != 1 || opt > 4 || opt < 1){
+
             while(getchar() != '\n');
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF) { }
             continue;
         }
 
@@ -194,7 +207,7 @@ int main()
             while (manterjogo)
             {
                 ////////////////////////////////////////////////////////////////////////////////////
-                des_masmorra(salas[salaAtual].mapa, &pos);
+                des_masmorra(&pos);
                 mov(&pos);
                 Sleep(100);
                 ////////////////////////////////////////////////////////////////////////////////////
@@ -214,12 +227,12 @@ int main()
             while (fscanf(save, "%d %d %d %d %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
             {
                 manterjogo = 1;
-                ocultar_cur();
+                preparar_console();
                 system("cls");
                 while (manterjogo)
                 {
                     ////////////////////////////////////////////////////////////////////////////////////
-                    des_masmorra(salas[salaAtual].mapa, &pos);
+                    des_masmorra(&pos);
                     mov(&pos);
                     Sleep(100);
                     ////////////////////////////////////////////////////////////////////////////////////
