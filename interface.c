@@ -110,7 +110,7 @@ void trocarSala(int *salaAtual, COORD *pos) {
 }
 
 // Função para desenhar a masmorra
-void des_masmorra(char mapa[ALTURA][LARGURA + 1], COORD *pos)
+void des_masmorra(COORD *pos)
 {
     SetConsoleOutputCP(65001);
     
