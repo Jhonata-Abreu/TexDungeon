@@ -211,8 +211,8 @@ void des_masmorra(COORD *pos)
 
     printf("\nPoções: %d\n", personagem.bolsa.Pocao);
 
-    printf("\nM: Menu Pressione ESC para sair.\n"); 
-    printf("\nMover:  W, A, S,D .F : Poções.\n");
+    printf("\nM: Menu || Pressione ESC para sair.\n"); 
+    printf("\nMover:  W, A, S, D || F : Poções.\n");
     fflush(stdout);
     switch (acao) {
         case ITEM_COLETADO:
@@ -247,46 +247,9 @@ void des_masmorra(COORD *pos)
     }
 }
 
-static void ajustar_tamanho_console(HANDLE saida)
-{
-    CONSOLE_SCREEN_BUFFER_INFO info;
-    if (!GetConsoleScreenBufferInfo(saida, &info)) {
-        return;
-    }
-
-    COORD atual = {
-        info.srWindow.Right - info.srWindow.Left + 1,
-        info.srWindow.Bottom - info.srWindow.Top + 1
-    };
-    COORD limite = GetLargestConsoleWindowSize(saida);
-    COORD tamanho = {80, ALTURA + 10};
-    tamanho.X = tamanho.X < limite.X ? tamanho.X : limite.X;
-    tamanho.Y = tamanho.Y < limite.Y ? tamanho.Y : limite.Y;
-    tamanho.X = tamanho.X > atual.X ? tamanho.X : atual.X;
-    tamanho.Y = tamanho.Y > atual.Y ? tamanho.Y : atual.Y;
-    if (tamanho.X == atual.X && tamanho.Y == atual.Y) {
-        return;
-    }
-
-    COORD buffer = {
-        tamanho.X > info.dwSize.X ? tamanho.X : info.dwSize.X,
-        tamanho.Y > info.dwSize.Y ? tamanho.Y : info.dwSize.Y
-    };
-    // A janela só pode ocupar uma área que já exista no buffer do console.
-    if ((buffer.X != info.dwSize.X || buffer.Y != info.dwSize.Y) &&
-        !SetConsoleScreenBufferSize(saida, buffer)) {
-        return;
-    }
-
-    SMALL_RECT janela = {0, 0, tamanho.X - 1, tamanho.Y - 1};
-    SetConsoleWindowInfo(saida, TRUE, &janela);
-}
-
 void preparar_console(void)
 {
     HANDLE saida = GetStdHandle(STD_OUTPUT_HANDLE);
-    ajustar_tamanho_console(saida);
-
     CONSOLE_CURSOR_INFO cursorinfo;
     if (GetConsoleCursorInfo(saida, &cursorinfo)) {
         cursorinfo.bVisible = FALSE;
