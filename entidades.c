@@ -3,12 +3,8 @@
 #include <stdbool.h>
 #include "interface.h"
 #include "jogo.h"
-<<<<<<< Updated upstream
-
-=======
 #include "entidades.h"
 //[Y][X]
->>>>>>> Stashed changes
 // definição da masmorra como uma matriz global
 Sala salas[MAX_SALAS] =
 {

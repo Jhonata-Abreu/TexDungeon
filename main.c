@@ -11,7 +11,7 @@
 */
 
 jogador personagem;
-int manterjogo, NumItem = 0, Ctrl;
+int manterjogo, NumItem = 0, Ctrl; ganhar_perder = 2; // 0 = perdeu, 1 = ganhou, 2 = jogando
 int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 char salvar;
@@ -139,12 +139,6 @@ int main()
             if(scanf("%d", &opt) != 1){
                 while(getchar() != '\n');
                 printf("opcao invalida\n");
-<<<<<<< Updated upstream
-                }
-            if(opt == 1){
-                mostrar_menu();
-                continue;
-=======
                 }            
         }
 
@@ -194,7 +188,6 @@ int main()
         } else {
             for (int i = 0; i < estrelas; i++) {
                 printf("★ ");
->>>>>>> Stashed changes
             }
             
         }
