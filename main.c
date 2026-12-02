@@ -15,343 +15,166 @@ int manterjogo, NumItem = -1, Ctrl, ganhar_perder = -1;
 int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 
-//Definindo os pontos em que há itens, poções ou armadilhas.
-void verificacao(){
-    
-    //////////////////////////////////////////////////SALA 1
-    //Armadilhas
-
-    armadilhas[0][25][27] = 1;
-    controleArmadilha[0][25][27] = 1;
-
-    armadilhas[0][25][26] = 1;
-    controleArmadilha[0][25][26] = 1;
-
-    armadilhas[0][19][27] = 1;
-    controleArmadilha[0][19][27] = 1;
-
-    armadilhas[0][19][26] = 1;
-    controleArmadilha[0][19][26] = 1;
-
-    armadilhas[0][22][1] = 1;
-    controleArmadilha[0][22][1] = 1;
-
-    armadilhas[0][7][7] = 1;
-    controleArmadilha[0][7][7] = 1;
-
-    armadilhas[0][12][34] = 1;
-    controleArmadilha[0][12][34] = 1;
-
-    armadilhas[0][14][14] = 1;
-    controleArmadilha[0][14][14] = 1;
-
-    armadilhas[0][23][42] = 1;
-    controleArmadilha[0][23][42] = 1;
-
-    armadilhas[0][7][46] = 1;
-    controleArmadilha[0][7][46] = 1;
-
-    armadilhas[0][27][16] = 1;
-    controleArmadilha[0][27][16] = 1;
-
-    armadilhas[0][15][3] = 1;
-    controleArmadilha[0][15][3] = 1;
-    
-    //Poções
-    localvida[0][1][5] = 1;
-    controleVida[0][1][5] = 1;
-
-    localvida[0][11][9] = 1;
-    controleVida[0][11][9] = 1;
-
-    localvida[0][6][44] = 1;
-    controleVida[0][6][44] = 1;
-
-    localvida[0][15][48] = 1;
-    controleVida[0][15][48] = 1;
-
-    localvida[0][13][3] = 1;
-    controleVida[0][13][3] = 1;
-
-    localvida[0][18][38] = 1;
-    controleVida[0][18][38] = 1;
-    
-    localvida[0][22][27] = 1;
-    controleVida[0][22][27] = 1;
-
-    //Itens
-    itens[0][5][22] = 1;
-    controleItem[0][5][22] = 1;
-
-    itens[0][4][41] = 1;
-    controleItem[0][4][41] = 1;
-
-    itens[0][8][22] = 1;
-    controleItem[0][8][22] = 1;
-
-    itens[0][11][34] = 1;
-    controleItem[0][11][34] = 1;
-
-    itens[0][20][5] = 1;
-    controleItem[0][20][5] = 1;
-
-    itens[0][28][1] = 1;
-    controleItem[0][28][1] = 1;
-    
-    itens[0][28][48] = 1;
-    controleItem[0][28][48] = 1;
-    
-    //////////////////////////////////////////////////SALA 2
-    //Armadilhas
-    armadilhas[1][3][24] = 1;
-    controleArmadilha[1][3][24] = 1;
-
-    armadilhas[1][3][26] = 1;
-    controleArmadilha[1][3][26] = 1;
-
-    armadilhas[1][7][39] = 1;
-    controleArmadilha[1][7][39] = 1;
-
-    armadilhas[1][7][40] = 1;
-    controleArmadilha[1][7][40] = 1;
-
-    armadilhas[1][10][8] = 1;
-    controleArmadilha[1][10][8] = 1;
-
-    armadilhas[1][12][24] = 1;
-    controleArmadilha[1][12][24] = 1;
-
-    armadilhas[1][19][25] = 1;
-    controleArmadilha[1][19][25] = 1;
-
-    armadilhas[1][20][44] = 1;
-    controleArmadilha[1][20][44] = 1;
-
-    armadilhas[1][22][4] = 1;
-    controleArmadilha[1][22][4] = 1;
-
-    armadilhas[1][28][6] = 1;
-    controleArmadilha[1][28][6] = 1;
-    
-
-    //Poções
-    localvida[1][4][45] = 1;
-    controleVida[1][4][45] = 1;
-
-    localvida[1][8][8] = 1;
-    controleVida[1][8][8] = 1;
-
-    localvida[1][17][32] = 1;
-    controleVida[1][17][32] = 1;
-
-    localvida[1][20][42] = 1;
-    controleVida[1][20][42] = 1;
-
-    localvida[1][20][8] = 1;
-    controleVida[1][20][8] = 1;
-
-    localvida[1][27][34] = 1;
-    controleVida[1][27][34] = 1;
-
-    //Itens
-    itens[1][1][25] = 1;
-    controleItem[1][1][25] = 1;
-
-    itens[1][5][7] = 1;
-    controleItem[1][5][7] = 1;
-
-    itens[1][11][5] = 1;
-    controleItem[1][11][5] = 1;
-
-    itens[1][12][25] = 1;
-    controleItem[1][12][25] = 1;
-
-    itens[1][16][25] = 1;
-    controleItem[1][16][25] = 1;
-
-    itens[1][28][9] = 1;
-    controleItem[1][28][9] = 1;
-    
-    //////////////////////////////////////////////////SALA 3
-    //Armadilhas
-    armadilhas[2][4][38] = 1;
-    controleArmadilha[2][4][38] = 1;
-
-    armadilhas[2][5][37] = 1;
-    controleArmadilha[2][5][37] = 1;
-
-    armadilhas[2][5][38] = 1;
-    controleArmadilha[2][5][38] = 1;
-
-    armadilhas[2][7][7] = 1;
-    controleArmadilha[2][7][7] = 1;
- 
-    armadilhas[2][7][10] = 1;
-    controleArmadilha[2][7][10] = 1;
- 
-    armadilhas[2][9][6] = 1;
-    controleArmadilha[2][9][6] = 1;
- 
-    armadilhas[2][12][41] = 1;
-    controleArmadilha[2][12][41] = 1;
-
-    armadilhas[2][15][3] = 1;
-    controleArmadilha[2][15][3] = 1;
-
-    armadilhas[2][18][25] = 1;
-    controleArmadilha[2][18][25] = 1;
-
-    armadilhas[2][23][17] = 1;
-    controleArmadilha[2][23][17] = 1;
-
-    armadilhas[2][23][18] = 1;
-    controleArmadilha[2][23][18] = 1;
-
-    armadilhas[2][23][31] = 1;
-    controleArmadilha[2][23][31] = 1;
-
-    armadilhas[2][23][34] = 1;
-    controleArmadilha[2][23][34] = 1;
-
-    armadilhas[2][27][47] = 1;
-    controleArmadilha[2][27][47] = 1;
-    
-
-    //Poções
-    localvida[2][3][25] = 1;
-    controleVida[2][3][25] = 1;
-
-    localvida[2][8][1] = 1;
-    controleVida[2][8][1] = 1;
-
-    localvida[2][12][34] = 1;
-    controleVida[2][12][34] = 1;
-
-    localvida[2][8][25] = 1;
-    controleVida[2][8][25] = 1;
- 
-    localvida[2][15][4] = 1;
-    controleVida[2][15][4] = 1;
- 
-    localvida[2][21][37] = 1;
-    controleVida[2][21][37] = 1;
-
-    localvida[2][26][25] = 1;
-    controleVida[2][26][25] = 1;
-
-    localvida[2][27][2] = 1;
-    controleVida[2][27][2] = 1;
-
-    localvida[2][4][37] = 1;//Pegadinha
-    controleVida[2][4][37] = 1;//Pegadinha
-
-    //Itens
-    itens[2][1][1] = 1;
-    controleItem[2][1][1] = 1;
-
-    itens[2][4][45] = 1;
-    controleItem[2][4][45] = 1;
-
-    itens[2][12][25] = 1;
-    controleItem[2][12][25] = 1;
-
-    itens[2][19][25] = 1;
-    controleItem[2][19][25] = 1;
-
-    itens[2][21][13] = 1;
-    controleItem[2][21][13] = 1;
-
-    itens[2][28][48] = 1;
-    controleItem[2][28][48] = 1;
-    
-    //////////////////////////////////////////////////SALA 4
-    //Armadilhas
-    armadilhas[3][2][25] = 1;
-    controleArmadilha[3][2][25] = 1;
-
-    armadilhas[3][9][10] = 1;
-    controleArmadilha[3][9][10] = 1;
-
-    armadilhas[3][9][12] = 1;
-    controleArmadilha[3][9][12] = 1;
-
-    armadilhas[3][9][37] = 1;
-    controleArmadilha[3][9][37] = 1;
-
-    armadilhas[3][9][39] = 1;
-    controleArmadilha[3][9][39] = 1;
-
-    armadilhas[3][14][2] = 1;
-    controleArmadilha[3][14][2] = 1;
-
-    armadilhas[3][14][21] = 1;
-    controleArmadilha[3][14][21] = 1;
-
-    armadilhas[3][14][22] = 1;
-    controleArmadilha[3][14][22] = 1;
-
-    armadilhas[3][19][20] = 1;
-    controleArmadilha[3][19][20] = 1;
-
-    armadilhas[3][22][12] = 1;
-    controleArmadilha[3][22][12] = 1;
-
-    armadilhas[3][24][5] = 1;
-    controleArmadilha[3][24][5] = 1;
-
-    armadilhas[3][28][23] = 1;
-    controleArmadilha[3][28][23] = 1;
-
-    armadilhas[3][28][25] = 1;
-    controleArmadilha[3][28][25] = 1;
-
-    armadilhas[3][28][46] = 1;
-    controleArmadilha[3][28][46] = 1;
-
-    //Poções
-    localvida[3][4][47] = 1;
-    controleVida[3][4][47] = 1;
-
-    localvida[3][5][24] = 1;
-    controleVida[3][5][24] = 1;
-
-    localvida[3][8][25] = 1;
-    controleVida[3][8][25] = 1;
-
-    localvida[3][14][3] = 1;
-    controleVida[3][14][3] = 1;
-
-    localvida[3][16][30] = 1;
-    controleVida[3][16][30] = 1;
-
-    localvida[3][22][19] = 1;
-    controleVida[3][22][19] = 1;
-
-    localvida[3][25][4] = 1;
-    controleVida[3][25][4] = 1;
-
-    localvida[3][26][43] = 1;
-    controleVida[3][26][43] = 1;
-
-    //Itens
-    itens[3][1][1] = 1;
-    controleItem[3][1][1] = 1;
-
-    itens[3][5][26] = 1;
-    controleItem[3][5][26] = 1;
-
-    itens[3][9][4] = 1;
-    controleItem[3][9][4] = 1;
-
-    itens[3][16][19] = 1;
-    controleItem[3][16][19] = 1;
-
-    itens[3][19][23] = 1;
-    controleItem[3][19][23] = 1;
-
-    itens[3][28][24] = 1;
-    controleItem[3][28][24] = 1;
-
+typedef struct {
+    int sala;
+    int linha;
+    int coluna;
+} PosicaoSala;
+
+static void marcarPosicoes(int mapa[][ALTURA][LARGURA],
+                           int controle[][ALTURA][LARGURA],
+                           const PosicaoSala posicoes[], size_t quantidade)
+{
+    for (size_t i = 0; i < quantidade; i++) {
+        PosicaoSala posicao = posicoes[i];
+        mapa[posicao.sala][posicao.linha][posicao.coluna] = 1;
+        controle[posicao.sala][posicao.linha][posicao.coluna] = 1;
+    }
+}
+
+void verificacao(void)
+{
+    static const PosicaoSala posicoesArmadilhas[] = {
+        // Sala 1
+        {0, 25, 27},
+        {0, 25, 26},
+        {0, 19, 27},
+        {0, 19, 26},
+        {0, 22, 1},
+        {0, 7, 7},
+        {0, 12, 34},
+        {0, 14, 14},
+        {0, 23, 42},
+        {0, 7, 46},
+        {0, 27, 16},
+        {0, 15, 3},
+
+        // Sala 2
+        {1, 3, 24},
+        {1, 3, 26},
+        {1, 7, 39},
+        {1, 7, 40},
+        {1, 10, 8},
+        {1, 12, 24},
+        {1, 19, 25},
+        {1, 20, 44},
+        {1, 22, 4},
+        {1, 28, 6},
+
+        // Sala 3
+        {2, 4, 38},
+        {2, 5, 37},
+        {2, 5, 38},
+        {2, 7, 7},
+        {2, 7, 10},
+        {2, 9, 6},
+        {2, 12, 41},
+        {2, 15, 3},
+        {2, 18, 25},
+        {2, 23, 17},
+        {2, 23, 18},
+        {2, 23, 31},
+        {2, 23, 34},
+        {2, 27, 47},
+
+        // Sala 4
+        {3, 2, 25},
+        {3, 9, 10},
+        {3, 9, 12},
+        {3, 9, 37},
+        {3, 9, 39},
+        {3, 14, 2},
+        {3, 14, 21},
+        {3, 14, 22},
+        {3, 19, 20},
+        {3, 22, 12},
+        {3, 24, 5},
+        {3, 28, 23},
+        {3, 28, 25},
+        {3, 28, 46},
+    };
+
+    static const PosicaoSala posicoesPocoes[] = {
+        // Sala 1
+        {0, 1, 5},
+        {0, 11, 9},
+        {0, 6, 44},
+        {0, 15, 48},
+        {0, 13, 3},
+        {0, 18, 38},
+        {0, 22, 27},
+
+        // Sala 2
+        {1, 4, 45},
+        {1, 8, 8},
+        {1, 17, 32},
+        {1, 20, 42},
+        {1, 20, 8},
+        {1, 27, 34},
+
+        // Sala 3
+        {2, 3, 25},
+        {2, 8, 1},
+        {2, 12, 34},
+        {2, 8, 25},
+        {2, 15, 4},
+        {2, 21, 37},
+        {2, 26, 25},
+        {2, 27, 2},
+        {2, 4, 37}, // Pegadinha
+
+        // Sala 4
+        {3, 4, 47},
+        {3, 5, 24},
+        {3, 8, 25},
+        {3, 14, 3},
+        {3, 16, 30},
+        {3, 22, 19},
+        {3, 25, 4},
+        {3, 26, 43},
+    };
+
+    static const PosicaoSala posicoesItens[] = {
+        // Sala 1
+        {0, 5, 22},
+        {0, 4, 41},
+        {0, 8, 22},
+        {0, 11, 34},
+        {0, 20, 5},
+        {0, 28, 1},
+        {0, 28, 48},
+
+        // Sala 2
+        {1, 1, 25},
+        {1, 5, 7},
+        {1, 11, 5},
+        {1, 12, 25},
+        {1, 16, 25},
+        {1, 28, 9},
+
+        // Sala 3
+        {2, 1, 1},
+        {2, 4, 45},
+        {2, 12, 25},
+        {2, 19, 25},
+        {2, 21, 13},
+        {2, 28, 48},
+
+        // Sala 4
+        {3, 1, 1},
+        {3, 5, 26},
+        {3, 9, 4},
+        {3, 16, 19},
+        {3, 19, 23},
+        {3, 28, 24},
+    };
+
+    marcarPosicoes(armadilhas, controleArmadilha, posicoesArmadilhas,
+                   sizeof posicoesArmadilhas / sizeof posicoesArmadilhas[0]);
+    marcarPosicoes(localvida, controleVida, posicoesPocoes,
+                   sizeof posicoesPocoes / sizeof posicoesPocoes[0]);
+    marcarPosicoes(itens, controleItem, posicoesItens,
+                   sizeof posicoesItens / sizeof posicoesItens[0]);
 }
 
 int main()
