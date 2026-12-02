@@ -1,50 +1,125 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include <windows.h>
-#include <stdbool.h>
-#include"entidades.h"
-#include "interface.h"
-#include"jogo.h"
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
+#include "interface.h"
+
 char campo_visao[ALTURA][LARGURA + 1];
-int salaAtual = 0;
-void mostrar_menu(void){
+
+// Descarta o excedente de uma entrada longa para preservar a próxima leitura.
+bool ler_linha(char texto[], int capacidade)
+{
+    if (!fgets(texto, capacidade, stdin)) {
+        return false;
+    }
+    if (!strchr(texto, '\n') && !feof(stdin)) {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF) {
+        }
+        texto[0] = '\0';
+    }
+    return true;
+}
+
+int ler_opcao_menu(void)
+{
     system("cls");
     printf("1-Iniciar nova partida\n");
     printf("2-Carregar jogo salvo\n");
-    printf("3-Mostrar ranking\n");
+    printf("3-Consultar ranking\n");
     printf("4-Sair do jogo\n");
     printf("Escolha: ");
+    fflush(stdout);
+
+    char entrada[64];
+    if (!ler_linha(entrada, sizeof entrada)) {
+        return 4;
+    }
+    char *fim;
+    long opcao = strtol(entrada, &fim, 10);
+    while (isspace((unsigned char)*fim)) {
+        fim++;
+    }
+    return opcao >= 1 && opcao <= 4 && *fim == '\0' ? (int)opcao : 0;
 }
 
-void mostrar_subMenu(void){
-    printf("\n========================\n");
-    printf("1-Voltar ao menu\n");
-    printf("========================\n");
+Comandos ler_comandos(void)
+{
+    return (Comandos){
+        .dx = !!(GetAsyncKeyState('D') & 0x8000) - !!(GetAsyncKeyState('A') & 0x8000),
+        .dy = !!(GetAsyncKeyState('S') & 0x8000) - !!(GetAsyncKeyState('W') & 0x8000),
+        .sair = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0,
+        .pocao = (GetAsyncKeyState('F') & 0x8000) != 0,
+        .inventario = (GetAsyncKeyState('M') & 0x8000) != 0
+    };
 }
 
-void mostrar_ranking(const char *txtRanking){
-    FILE *arqRanking = fopen(txtRanking, "r");
-    // valida se o arquivo foi aberto corretamente
-    if(arqRanking == NULL){
-        printf("Erro ao abrir o arquivo ou arquivo inexistente\n");
+bool confirmar_save(void)
+{
+    printf("Deseja salvar o jogo? [S/N] ");
+    fflush(stdout);
+
+    char entrada[64];
+    if (!ler_linha(entrada, sizeof entrada)) {
+        return false;
+    }
+    const char *resposta = entrada;
+    while (isspace((unsigned char)*resposta)) {
+        resposta++;
+    }
+    return *resposta == 's' || *resposta == 'S';
+}
+
+void mostrar_inventario(const inventario *bolsa, int quantidade)
+{
+    system("cls");
+    printf("INVENTÁRIO\n\n");
+    if (quantidade == 0) {
+        puts("Nenhum item coletado.");
+    }
+    for (int i = 0; i < quantidade; i++) {
+        printf("Num %d: %s\n", i + 1, bolsa->item[i]);
+    }
+    system("pause");
+    system("cls");
+}
+
+void mostrar_ranking(const int pontos[], size_t quantidade)
+{
+    puts("\nRanking de pontos");
+    if (quantidade == 0) {
+        puts("Nenhuma partida registrada.");
         return;
     }
-    // lê e exibe o conteúdo do arquivo de ranking
-    char linha[20]; // buffer para armazenar cada linha do arquivo
-    printf("\n========Ranking========\n");
-    while(fgets(linha, sizeof(linha), arqRanking) != NULL){
-        printf("%s", linha);
+    for (size_t i = 0; i < quantidade; i++) {
+        printf("%d\n", pontos[i]);
     }
+}
 
-    fclose(arqRanking);
+void mostrar_resultado(const ResultadoPartida *resultado)
+{
+    puts(resultado->vitoria ? "Você chegou ao fim, parabéns!" :
+                              "Você morreu. Cuidado com as armadilhas.");
+    printf("Turnos jogados: %d\nItens coletados: %d\nPontos obtidos: %d\n",
+           resultado->turnos, resultado->itens, resultado->pontos);
+
+    if (resultado->vitoria) {
+        printf("Estrelas obtidas: %d\n", resultado->estrelas);
+        if (resultado->estrelas == 0) {
+            puts("☆ ☆ ☆");
+        }
+        for (int i = 0; i < resultado->estrelas; i++) {
+            printf("★ ");
+        }
+        puts("");
+    }
 }
 
 // Função que verifica se há linha de visão entre o personagem e um alvo
-bool linhaVisao(int alvoX, int alvoY){
-    int x = pos.X;
-    int y = pos.Y;
+bool linhaVisao(const COORD *posicao, int alvoX, int alvoY){
+    int x = posicao->X;
+    int y = posicao->Y;
     
     int dx = abs(alvoX - x);
     int dy = abs(alvoY - y);
@@ -77,15 +152,15 @@ bool linhaVisao(int alvoX, int alvoY){
 }
 
 // Função para atualizar o campo de visão
-void atualizarVisao(){
+void atualizarVisao(const COORD *posicao){
     for(int i = 0; i < ALTURA; i++){
         for(int j = 0; j < LARGURA; j++){
             // Lógica para atualizar o campo de visão
-            int dx = j - pos.X;
-            int dy = i - pos.Y;
+            int dx = j - posicao->X;
+            int dy = i - posicao->Y;
 
             bool raioVisao = (dx * dx + dy * dy) <= 16; // raio de visão de 4 unidades
-            if(raioVisao && linhaVisao(j, i)) 
+            if(raioVisao && linhaVisao(posicao, j, i))
             {
                 campo_visao[i][j] = 1; // visível
             } else {
@@ -95,177 +170,86 @@ void atualizarVisao(){
     }
 }
 
-// Função para trocar de sala
-void trocarSala(int *salaAtual, COORD *pos) {
-    // verifica se não está na última sala
-    if(salas[*salaAtual].mapa[pos->Y][pos->X] == '>' && *salaAtual < (MAX_SALAS - 1)){
-        (*salaAtual)++;
-        pos->X = 1;
-    }
-    // verifica se não está na primeira sala 
-    else if(salas[*salaAtual].mapa[pos->Y][pos->X] == '<' && *salaAtual > 0){
-        (*salaAtual)--;
-        pos->X = LARGURA - 2;
-    }
-}
-
-// Função para desenhar a masmorra
-void des_masmorra(COORD *pos)
+// Função para desenhar a masmorra no console, mostrando o personagem e os elementos visíveis
+void des_masmorra(const COORD *posicao)
 {
-    SetConsoleOutputCP(65001);
-    
-    int i, j;
-    enum {
-        NENHUMA_ACAO,
-        ITEM_COLETADO,
-        ITEM_JA_COLETADO,
-        INVENTARIO_CHEIO,
-        POCAO_COLETADA,
-        POCAO_JA_COLETADA,
-        ARMADILHA_ATIVADA
-    } acao = NENHUMA_ACAO;
-    HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
-    COORD coord = {0, 0};
-    SetConsoleCursorPosition(hsaid,coord);//Coloca a saida do console no canto superior esquerdo do console
+    HANDLE saida = GetStdHandle(STD_OUTPUT_HANDLE);
+    SetConsoleCursorPosition(saida, (COORD){0, 0});
+    atualizarVisao(posicao);
 
-    atualizarVisao(); // Atualiza o campo de visão antes de desenhar a masmorra
-
-    for(i = 0; i < ALTURA; i++ )
-    {
-        for(j = 0; j < LARGURA; j++)
-        {
-            if(campo_visao[i][j] == 0){
-                    printf(" ");
-            }
-            else if (i == pos->Y && j == pos->X)
-            {
-                //Opções de personagem ⛄ ⚓ ⛴ ⛑ ♿ ♞ ♜ ♛ ♚ ☭ ☎ ☢ ☣ ☻
+    for (int linha = 0; linha < ALTURA; linha++) {
+        for (int coluna = 0; coluna < LARGURA; coluna++) {
+            char casa = salas[salaAtual].mapa[linha][coluna];
+            if (!campo_visao[linha][coluna]) {
+                printf(" ");
+            } else if (linha == posicao->Y && coluna == posicao->X) {
                 printf("☭");
-
-                //Se o player estiver em uma armadilha
-                if (controleArmadilha[salaAtual][i][j] == 1) {
-
-                    controleArmadilha[salaAtual][i][j] = 2;
-                    personagem.barravida -= 2;
-                    acao = ARMADILHA_ATIVADA;
-
-                }
-
-                //Se estiver em uma poção
-                if (controleVida[salaAtual][i][j] == 1) {
-
-                    controleVida[salaAtual][i][j] = 2;
-                    personagem.bolsa.Pocao += 1;
-                    acao = POCAO_COLETADA;
-
-                } else if (controleVida[salaAtual][i][j] == 2) {
-                    acao = POCAO_JA_COLETADA;
-                }
-
-                //Se estiver em um item
-                if (controleItem[salaAtual][i][j] == 1) {
-                    if (NumItem < MAX_ITENS - 1) {
-                        controleItem[salaAtual][i][j] = 2;
-                        NumItem++;
-                        acao = ITEM_COLETADO;
-                    } else {
-                        acao = INVENTARIO_CHEIO;
-                    }
-                } else if (controleItem[salaAtual][i][j] == 2) {
-                    acao = ITEM_JA_COLETADO;
-                }
-
-
+            } else if (casa == 'c') {
+                printf("■");
+            } else if (casa == 'v') {
+                printf("♥");
+            } else if (casa == 'A' && controleArmadilha[salaAtual][linha][coluna] == 1) {
+                printf(".");
+            } else {
+                printf("%c", casa);
             }
-            else
-            {
-                if (salas[salaAtual].mapa[i][j] == 'c') {
-                    printf("■");
-                    continue;
-                }
-                
-                if (salas[salaAtual].mapa[i][j] == 'v') {
-                    printf("♥");
-                    continue;
-                }
-
-                if (salas[salaAtual].mapa[i][j] == 'A' && controleArmadilha[salaAtual][i][j] == 1) {
-                    printf(".");
-                    continue;
-                }
-                
-                printf("%c", salas[salaAtual].mapa[i][j]);
-            }
-            
         }
         printf("\n");
     }
 
-    printf("Turno: %d\n", personagem.turno);
-    printf("INFOS:\n");
-    printf("Vida: ");
-    
+    printf("Turno: %d\nINFOS:\nVida: ", personagem.turno);
     for (int i = 0; i < personagem.barravida; i++) {
         printf("■ ");
     }
-
     printf("\nPoções: %d\n", personagem.bolsa.Pocao);
-
-    printf("\nM: Menu || Pressione ESC para sair.\n"); 
-    printf("\nMover:  W, A, S, D || F : Poções.\n");
+    puts("\nM: Inventário || ESC: Sair\n\nMover: W, A, S, D || F: Usar poção");
     fflush(stdout);
-    switch (acao) {
-        case ITEM_COLETADO:
-            printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]);
-            Sleep(1000);
-            break;
-        case ITEM_JA_COLETADO:
-            printf("Esse item já foi pego.\n\n");
-            Sleep(100);
-            break;
-        case INVENTARIO_CHEIO:
-            printf("O inventário está cheio.\n\n");
-            break;
-        case POCAO_COLETADA:
-            printf("Você pegou uma poção.\n\n");
-            break;
-        case POCAO_JA_COLETADA:
-            printf("Essa poção já foi pega.\n\n");
-            Sleep(100);
-            break;
-        case ARMADILHA_ATIVADA:
-            printf("Você caiu em uma armadilha, levou 2 de dano e ela se desfez.\n\n");
-            Sleep(1000);
-            break;
-        case NENHUMA_ACAO:
-            break;
-    }
-
-    if (acao != NENHUMA_ACAO) {
-        system("pause");
-        system("cls");
-    }
 }
 
+// Função para mostrar a ação realizada pelo jogador, com base no tipo de ação
+void mostrar_acao(Acao acao)
+{
+    switch (acao) {
+        case ITEM_COLETADO:
+            printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]); // Mostra o item coletado
+            break;
+        case ITEM_JA_COLETADO:
+            puts("Esse item já foi pego.");
+            break;
+        case INVENTARIO_CHEIO:
+            puts("O inventário está cheio.");
+            break;
+        case POCAO_COLETADA:
+            puts("Você pegou uma poção.");
+            break;
+        case POCAO_JA_COLETADA:
+            puts("Essa poção já foi pega.");
+            break;
+        case ARMADILHA_ATIVADA:
+            puts("Você caiu em uma armadilha, levou 2 de dano e ela se desfez.");
+            break;
+        case VIDA_CHEIA:
+            puts("Sua vida está cheia.");
+            return;
+        case SEM_POCOES:
+            puts("Você não tem poções.");
+            return;
+        case POCAO_USADA:
+        case NENHUMA_ACAO:
+            return;
+    }
+    system("pause");
+    system("cls");
+}
+
+// Função para preparar o console, definindo a codificação e ocultando o cursor
 void preparar_console(void)
 {
+    SetConsoleOutputCP(65001);
     HANDLE saida = GetStdHandle(STD_OUTPUT_HANDLE);
     CONSOLE_CURSOR_INFO cursorinfo;
     if (GetConsoleCursorInfo(saida, &cursorinfo)) {
         cursorinfo.bVisible = FALSE;
         SetConsoleCursorInfo(saida, &cursorinfo);
-    }
-}
-
-void executar_partida(COORD *posicao)
-{
-    manterjogo = 1;
-    preparar_console();
-    system("cls");
-
-    while (manterjogo) {
-        des_masmorra(posicao);
-        mov(posicao);
-        Sleep(100);
     }
 }

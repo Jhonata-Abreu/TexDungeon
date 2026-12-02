@@ -1,10 +1,13 @@
 #include <windows.h>
-#include <stdio.h>
-#include <stdbool.h>
-#include "interface.h"
-#include "jogo.h"
-//[Y][X]
-// definição da masmorra como uma matriz global
+#include <limits.h>
+#include "entidades.h"
+
+// inicializa os controles de itens, armadilhas e poções para cada sala
+int controleItem[MAX_SALAS][ALTURA][LARGURA];
+int controleArmadilha[MAX_SALAS][ALTURA][LARGURA];
+int controleVida[MAX_SALAS][ALTURA][LARGURA];
+
+// struct que representa uma sala do jogo, contendo o mapa da sala
 Sala salas[MAX_SALAS] =
 {
     // SALA 0: Câmaras de Entrada (Apenas saída '>' em X=49, Y=14)
@@ -187,6 +190,7 @@ Sala salas[MAX_SALAS] =
     }
 };
 
+// calculo da pontuação e estrelas com base nos critérios do jogo
 int calcular_pontuacao(int itens_coletados, int turnos, int pocoes)
 {
     return itens_coletados * 40 - turnos / 5 + pocoes * 20;
@@ -198,139 +202,126 @@ int calcular_estrelas(int itens_coletados, int turnos, int pontos)
     return (itens_coletados >= 13) + (turnos <= 2700) + (pontos >= 460);
 }
 
-// Função para movimentar o personagem na masmorra
-void mov(COORD *pos)
+// Função que inicializa os controles de itens, armadilhas e poções para cada sala
+void inicializar_entidades(void)
 {
-    int valida_turno = 0;
-    int n_posx = pos->X;
-    int n_posy = pos->Y;
-    char salvar;
-
-    if(personagem.barravida <= 0){ 
-        manterjogo = 0;
-        ganhar_perder = 0;
-    }
-
-    // Verifica se as teclas A, D, W ou S foram pressionadas e atualiza a posição do personagem
-    if (GetAsyncKeyState('A') & 0x8000){  
-        n_posx--;
-        valida_turno = 1;
-        
-    }
-
-    if (GetAsyncKeyState('D') & 0x8000) {
-        n_posx++;
-        
-        //Porta final X48 Y27
-        if(salaAtual == 3 && pos->X == 48 && pos->Y == 27){ //Se ele estiver de frente para a ultima porta e apertar para a direita, ele ganha
-            manterjogo = 0;
-            ganhar_perder = 1;
-
-        } else { 
-            valida_turno = 1;
-
-        }
-
-    }
-    if (GetAsyncKeyState('W') & 0x8000) {
-        n_posy--;
-        valida_turno = 1;
-    }
-    if (GetAsyncKeyState('S') & 0x8000) {
-        n_posy++;
-        valida_turno = 1;
-    }
-    
-    if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) { // Sai do jogo se a tecla ESC for pressionada
-        printf("deseja salvar o jogo ?");
-        scanf(" %c", &salvar);
-        if (salvar == 's' || salvar == 'S') //salva o jogo em um arquivo txt
-        {
-            FILE* save;
-            save = fopen("saves.txt", "w");
-            fprintf(save, "%d\n", n_posx);
-            fprintf(save, "%d\n", n_posy);
-            fprintf(save, "%d\n", personagem.pontos);
-            fprintf(save, "%hd\n", personagem.posicao.X);
-            fprintf(save, "%hd\n", personagem.posicao.Y);
-            fprintf(save, "%d\n", personagem.turno);
-            fprintf(save, "%d\n", personagem.barravida);
-            fprintf(save, "%d\n", personagem.bolsa.Pocao);
-            fprintf(save, "%d\n", salaAtual);
-            fprintf(save, "%d\n", NumItem);
-
-            fclose(save);
-        }
-        manterjogo = 0;
-        //reinicialização das variaveis
-        personagem.barravida = 7;
-        personagem.pontos = 0;
-        personagem.bolsa.Pocao = 0;
-        personagem.turno = 0;
-        salaAtual = 0;
-        pos->X = 1;
-        pos->Y = 1;
-        NumItem = 0;
-    } 
-
-    if (GetAsyncKeyState('F') & 0x8000) {
-        if (personagem.barravida == 7) {
-            printf("Sua vida está cheia");
-
-        } else if (personagem.bolsa.Pocao > 0) {
-            
-            personagem.bolsa.Pocao--;
-            personagem.barravida += 2;
-            personagem.turno++;
-            
-            if (personagem.barravida > 7) personagem.barravida = 7;
-            
-            
-        } else if (personagem.bolsa.Pocao == 0) {
-            printf("Você não tem poções");
-
-        }
-        
-    }
-    
-    //  Abrir o inventario, M = Menu
-    if (GetAsyncKeyState('M') & 0x8000) {
-        system("cls");
-        printf("INVENTÁRIO\n\n");
-
-        int pular_linha = 0;
-        for (int i = 0; i < NumItem + 1; i++) {
-
-            printf("Num %d: %s", i + 1, personagem.bolsa.item[i]);
-
-            if (pular_linha == 0) {
-                printf("\t");
-                pular_linha = 1;
-
-            } else {
-                printf("\n\n");
-                pular_linha = 0;
-
+    for (int sala = 0; sala < MAX_SALAS; sala++) { // Para cada sala
+        for (int linha = 0; linha < ALTURA; linha++) { // Para cada linha
+            for (int coluna = 0; coluna < LARGURA; coluna++) { // Para cada coluna
+                char casa = salas[sala].mapa[linha][coluna]; // Obter o caractere da casa
+                controleItem[sala][linha][coluna] = (casa == 'c'); // Inicializa controle de itens
+                controleArmadilha[sala][linha][coluna] = (casa == 'A'); // Inicializa controle de armadilhas
+                controleVida[sala][linha][coluna] = (casa == 'v');  // Inicializa controle de poções
             }
-            
         }
-        
-        Sleep(100);
-        printf("\n");
-        system("pause");
-    } 
-
-    // Verifica se a nova posição está dentro dos limites da masmorra e não é uma parede
-    if ( n_posx >= 0 && n_posx < LARGURA && ganhar_perder == -1 &&
-    n_posy >= 0 && n_posy < ALTURA && valida_turno == 1 &&
-    salas[salaAtual].mapa[n_posy][n_posx] != '#')
-    {
-        pos->X = n_posx;
-        pos->Y = n_posy;
-        personagem.turno++;
-        
     }
-    
-    trocarSala(&salaAtual, pos); // Verifica se o jogador está em uma porta e troca de sala se necessário
-    
+}
+
+// Função para movimentar o jogador entre salas
+void trocar_sala(int *sala, COORD *posicao)
+{
+    char casa = salas[*sala].mapa[posicao->Y][posicao->X];
+    if (casa == '>' && *sala < MAX_SALAS - 1) {
+        (*sala)++;
+        posicao->X = 1;
+    } else if (casa == '<' && *sala > 0) {
+        (*sala)--;
+        posicao->X = LARGURA - 2;
+    }
+}
+
+// Função para avançar o turno do jogador, garantindo que não ultrapasse o limite máximo de inteiros
+void avancar_turno(void)
+{
+    if (personagem.turno < INT_MAX) {
+        personagem.turno++;
+    }
+}
+
+// Função para movimento do jogador, retornando verdadeiro se o movimento for válido e falso caso contrário
+bool tentar_mover(COORD *posicao, int dx, int dy)
+{
+    // Calcula a nova posição do jogador com base na direção de movimento
+    int x = posicao->X + dx;
+    int y = posicao->Y + dy;
+    // Verifica se a nova posição está dentro dos limites do mapa e se não é uma parede
+    if ((dx == 0 && dy == 0) || x < 0 || x >= LARGURA || y < 0 || y >= ALTURA ||
+        salas[salaAtual].mapa[y][x] == '#') {
+        return false;
+    }
+
+    posicao->X = x;
+    posicao->Y = y;
+    if (salaAtual == MAX_SALAS - 1 && salas[salaAtual].mapa[y][x] == '>') { // Verifica se o jogador chegou à porta final na última sala
+        ganhar_perder = 1;
+        manterjogo = 0;
+        return true;
+    }
+
+    trocar_sala(&salaAtual, posicao);
+    avancar_turno();
+    return true;
+}
+
+// Função para resolver a ação na casa atual do jogador, retornando o tipo de ação realizada
+Acao resolver_casa(const COORD *posicao)
+{
+    int linha = posicao->Y;
+    int coluna = posicao->X;
+    int *item = &controleItem[salaAtual][linha][coluna];
+    int *pocao = &controleVida[salaAtual][linha][coluna];
+    int *armadilha = &controleArmadilha[salaAtual][linha][coluna];
+
+    if (*armadilha == 1) {
+        *armadilha = 2;
+        personagem.barravida -= 2;
+        if (personagem.barravida <= 0) {
+            personagem.barravida = 0;
+            ganhar_perder = 0;
+            manterjogo = 0;
+        }
+        return ARMADILHA_ATIVADA;
+    }
+
+    if (*pocao == 1) {
+        *pocao = 2;
+        personagem.bolsa.Pocao++;
+        return POCAO_COLETADA;
+    }
+    if (*pocao == 2) {
+        return POCAO_JA_COLETADA;
+    }
+
+    if (*item == 1) {
+        if (NumItem >= MAX_ITENS - 1) {
+            return INVENTARIO_CHEIO;
+        }
+        *item = 2;
+        NumItem++;
+        return ITEM_COLETADO;
+    }
+    if (*item == 2) {
+        return ITEM_JA_COLETADO;
+    }
+
+    return NENHUMA_ACAO;
+}
+
+// Função para usar uma poção, retornando o tipo de ação realizada
+Acao usar_pocao(void)
+{
+    if (personagem.barravida >= MAX_VIDA) {
+        return VIDA_CHEIA;
+    }
+    if (personagem.bolsa.Pocao == 0) {
+        return SEM_POCOES;
+    }
+
+    personagem.bolsa.Pocao--;
+    personagem.barravida += 2;
+    if (personagem.barravida > MAX_VIDA) {
+        personagem.barravida = MAX_VIDA;
+    }
+    avancar_turno();
+    return POCAO_USADA;
 }
