@@ -72,7 +72,7 @@ void verificacao(){
     controleVida[1][20][8] = 1;
     controleVida[1][27][34] = 1;
 
-    //Iten
+    //Itens
     controleItem[1][1][25] = 1;
     controleItem[1][5][7] = 1;
     controleItem[1][11][5] = 1;
@@ -108,7 +108,7 @@ void verificacao(){
     controleVida[2][27][2] = 1;
     controleVida[2][4][37] = 1;//Pegadinha
 
-    //Ite
+    //Itens
     controleItem[2][1][1] = 1;
     controleItem[2][4][45] = 1;
     controleItem[2][12][25] = 1;
@@ -143,7 +143,7 @@ void verificacao(){
     controleVida[3][25][4] = 1;
     controleVida[3][26][43] = 1;
 
-    //Ite
+    //Itens
     controleItem[3][1][1] = 1;
     controleItem[3][5][26] = 1;
     controleItem[3][9][4] = 1;
