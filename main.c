@@ -481,6 +481,7 @@ int main()
         printf("Turnos jogados: %d\n", personagem.turno);
         printf("Itens coletados: %d\n", (NumItem + 1));
         printf("Pontos obtidos: %d", personagem.pontos);
+        salvarRanking();
     
     } else if (ganhar_perder == 1) {
         
@@ -514,6 +515,8 @@ int main()
             }
             
         }
+
+        salvarRanking();
         
     }
     printf("\n");
