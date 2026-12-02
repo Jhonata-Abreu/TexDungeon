@@ -4,14 +4,14 @@
 #include"interface.h"
 #include"entidades.h"
 #include"jogo.h"
-
+//-Wall -Wextra -pedantic
 /*
-    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 -Wall -Wextra -pedantic main.c interface.c entidades.c -o app.exe
+    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11  main.c interface.c entidades.c -o app.exe
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
 jogador personagem;
-int manterjogo, NumItem = -1, Ctrl, ganhar_perder = -1;
+int manterjogo, NumItem = -1, ganhar_perder = -1;
 int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 
@@ -182,19 +182,24 @@ int main()
     
     verificacao();
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
-    char matriz_pers[25][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
-                                 "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
-                                 "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "PC de Fortnite",
-                                 "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Chapéu do Seu Madruga","Ponta de lança que eu fiz no Far Cry Primal"};
+    static const char nomesItens[][sizeof personagem.bolsa.item[0]] = {
+        "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa",
+        "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
+        "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix",
+        "Cubo magico", "GTA IV", "Um Mecanimal de miniatura", "Livro do Stainbrunch",
+        "Bicicleta do Moises", "Amolador de facas feitas aos Domingos", "PC de Fortnite",
+        "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta",
+        "Chapéu do Seu Madruga", "Ponta de lança que eu fiz no Far Cry Primal"
+    };
+    _Static_assert(sizeof nomesItens == sizeof personagem.bolsa.item,
+                   "A lista de nomes deve preencher o inventario");
     
     //Inicializa o jogador
     personagem.barravida = 7;
     personagem.turno = 0;
     personagem.pontos = 0;
     personagem.bolsa.Pocao = 0;
-    for (int i = 0; i < 24; i++) {
-        strcpy(personagem.bolsa.item[i], matriz_pers[i]);
-    }
+    memcpy(personagem.bolsa.item, nomesItens, sizeof nomesItens);
     
 
     int opt;
@@ -206,14 +211,17 @@ int main()
        
         
         if(scanf("%d", &opt) != 1 || opt > 4 || opt < 1){
+
             while(getchar() != '\n');
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF) { }
             continue;
         }
 
         if(opt == 1){
             // Lógica para iniciar nova partida
             manterjogo = 1;
-            ocultar_cur();
+            preparar_console();
             system("cls");
             while (manterjogo)
             {
@@ -238,7 +246,7 @@ int main()
             while (fscanf(save, "%d %d %d %d %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
             {
                 manterjogo = 1;
-                ocultar_cur();
+                preparar_console();
                 system("cls");
                 while (manterjogo)
                 {
@@ -289,7 +297,7 @@ int main()
         printf("Estrelas obtidas:\n ");
 
         //Condições para ganhar estrelas
-        if ((NumItem + 1) == 13) {
+        if ((NumItem + 1) >= 13) {
             estrelas++;
         }
         

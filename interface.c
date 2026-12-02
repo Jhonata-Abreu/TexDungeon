@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdbool.h>
 #include"entidades.h"
+#include "interface.h"
 #include"jogo.h"
 
 COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
@@ -109,11 +110,20 @@ void trocarSala(int *salaAtual, COORD *pos) {
 }
 
 // Função para desenhar a masmorra
-void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
+void des_masmorra(char mapa[ALTURA][LARGURA + 1], COORD *pos)
 {
     SetConsoleOutputCP(65001);
     
-    int i, j, jaRealizado;
+    int i, j;
+    enum {
+        NENHUMA_ACAO,
+        ITEM_COLETADO,
+        ITEM_JA_COLETADO,
+        INVENTARIO_CHEIO,
+        POCAO_COLETADA,
+        POCAO_JA_COLETADA,
+        ARMADILHA_ATIVADA
+    } acao = NENHUMA_ACAO;
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
     COORD coord = {0, 0};
     SetConsoleCursorPosition(hsaid,coord);//Coloca a saida do console no canto superior esquerdo do console
@@ -136,7 +146,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 if (armadilhas[salaAtual][i][j] == 1 && controleArmadilha[salaAtual][i][j] == 1) {
                     controleArmadilha[salaAtual][i][j] = 2;
                     personagem.barravida -= 2;
-                    jaRealizado = 3;  
+                    acao = ARMADILHA_ATIVADA;
 
                 }
 
@@ -144,19 +154,23 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 if (localvida[salaAtual][i][j] == 1 && controleVida[salaAtual][i][j] == 1) {
                     controleVida[salaAtual][i][j] = 2;
                     personagem.bolsa.Pocao += 1;
+                    acao = POCAO_COLETADA;
 
                 } else if (controleVida[salaAtual][i][j] == 2) {
-                    jaRealizado = 2;
+                    acao = POCAO_JA_COLETADA;
                 }
 
                 //Se estiver em um item
                 if (itens[salaAtual][i][j] == 1 && controleItem[salaAtual][i][j] == 1) {
-                    controleItem[salaAtual][i][j] = 2;
-                    NumItem++;
-                    Ctrl = 1;
-                    
+                    if (NumItem < MAX_ITENS - 1) {
+                        controleItem[salaAtual][i][j] = 2;
+                        NumItem++;
+                        acao = ITEM_COLETADO;
+                    } else {
+                        acao = INVENTARIO_CHEIO;
+                    }
                 } else if (controleItem[salaAtual][i][j] == 2) {
-                    jaRealizado = 1;
+                    acao = ITEM_JA_COLETADO;
                 }
 
 
@@ -193,47 +207,82 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
     
     printf("\nPoções: %d\n", personagem.bolsa.Pocao);
     
-    //Caso a pessoa já tenha passado pelo ponto de poção, armadilha ou item
-    if (jaRealizado == 1) {
-        if (Ctrl == 1)
-        {
+    switch (acao) {
+        case ITEM_COLETADO:
             printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]);
             Sleep(1500);
-            Ctrl = 0;
-            system("pause"); 
-            system("cls");
-                    
-        } else { 
+            break;
+        case ITEM_JA_COLETADO:
             printf("Esse item já foi pego.\n\n");
             Sleep(100);
-            system("pause"); //Para não ficar piscando sem parar
-            system("cls"); //Para limpar a mesnagem apos a pessoa sair de cima do item/poção/armadilha
-        
-        }
-    } else if (jaRealizado == 2) {
-        printf("Essa poção já foi pega.\n\n");
-        Sleep(100);
+            break;
+        case INVENTARIO_CHEIO:
+            printf("O inventário está cheio.\n\n");
+            break;
+        case POCAO_COLETADA:
+            printf("Você pegou uma poção.\n\n");
+            break;
+        case POCAO_JA_COLETADA:
+            printf("Essa poção já foi pega.\n\n");
+            Sleep(100);
+            break;
+        case ARMADILHA_ATIVADA:
+            printf("Você caiu em uma armadilha, levou 2 de dano e ela se desfez.\n\n");
+            Sleep(1000);
+            break;
+        case NENHUMA_ACAO:
+            break;
+    }
+
+    if (acao != NENHUMA_ACAO) {
         system("pause");
         system("cls");
-
-    } else if (jaRealizado == 3) {
-        printf("Você caiu caiu em uma armadilha, levou 2 de dano e ela se desfez \n\n");
-        Sleep(1000);
-        system("pause");
-        system("cls");
-
-    } 
-    
-    //printf("\nUse as teclas W, A, S e D para se movimentar.Pressione F para usar poções. Pressione ESC para sair.\n");
-    
+    }
 }
 
-// Função para ocultar o cursor do console
-void ocultar_cur()
+static void ajustar_tamanho_console(HANDLE saida)
 {
-    HANDLE hsaida = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_SCREEN_BUFFER_INFO info;
+    if (!GetConsoleScreenBufferInfo(saida, &info)) {
+        return;
+    }
+
+    COORD atual = {
+        info.srWindow.Right - info.srWindow.Left + 1,
+        info.srWindow.Bottom - info.srWindow.Top + 1
+    };
+    COORD limite = GetLargestConsoleWindowSize(saida);
+    COORD tamanho = {80, ALTURA + 10};
+    tamanho.X = tamanho.X < limite.X ? tamanho.X : limite.X;
+    tamanho.Y = tamanho.Y < limite.Y ? tamanho.Y : limite.Y;
+    tamanho.X = tamanho.X > atual.X ? tamanho.X : atual.X;
+    tamanho.Y = tamanho.Y > atual.Y ? tamanho.Y : atual.Y;
+    if (tamanho.X == atual.X && tamanho.Y == atual.Y) {
+        return;
+    }
+
+    COORD buffer = {
+        tamanho.X > info.dwSize.X ? tamanho.X : info.dwSize.X,
+        tamanho.Y > info.dwSize.Y ? tamanho.Y : info.dwSize.Y
+    };
+    // A janela só pode ocupar uma área que já exista no buffer do console.
+    if ((buffer.X != info.dwSize.X || buffer.Y != info.dwSize.Y) &&
+        !SetConsoleScreenBufferSize(saida, buffer)) {
+        return;
+    }
+
+    SMALL_RECT janela = {0, 0, tamanho.X - 1, tamanho.Y - 1};
+    SetConsoleWindowInfo(saida, TRUE, &janela);
+}
+
+void preparar_console(void)
+{
+    HANDLE saida = GetStdHandle(STD_OUTPUT_HANDLE);
+    ajustar_tamanho_console(saida);
+
     CONSOLE_CURSOR_INFO cursorinfo;
-    GetConsoleCursorInfo(hsaida, &cursorinfo);
-    cursorinfo.bVisible = FALSE;
-    SetConsoleCursorInfo(hsaida, &cursorinfo);
+    if (GetConsoleCursorInfo(saida, &cursorinfo)) {
+        cursorinfo.bVisible = FALSE;
+        SetConsoleCursorInfo(saida, &cursorinfo);
+    }
 }

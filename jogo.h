@@ -4,6 +4,7 @@
 #define MAX_SALAS 4
 #define ALTURA 30
 #define LARGURA 50
+#define MAX_ITENS 25
 
 typedef struct
 {
@@ -14,7 +15,7 @@ typedef struct
 typedef struct {
 
     int Pocao;
-    char item[24][70];
+    char item[MAX_ITENS][70];
 
 }inventario;
 
@@ -33,7 +34,7 @@ extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;
 extern int manterjogo;
 extern jogador personagem;
-extern int NumItem, Ctrl, ganhar_perder;
+extern int NumItem, ganhar_perder;
 
 
 #endif
