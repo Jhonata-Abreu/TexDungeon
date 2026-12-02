@@ -49,17 +49,30 @@ void verificacao(void)
         {0, 27, 16},
         {0, 15, 3},
 
-        // Sala 2
-        {1, 3, 24},
-        {1, 3, 26},
-        {1, 7, 39},
-        {1, 7, 40},
-        {1, 10, 8},
-        {1, 12, 24},
-        {1, 19, 25},
-        {1, 20, 44},
-        {1, 22, 4},
-        {1, 28, 6},
+    //Itens
+    controleItem[1][1][25] = 1;
+    controleItem[1][5][7] = 1;
+    controleItem[1][11][5] = 1;
+    controleItem[1][12][25] = 1;
+    controleItem[1][16][25] = 1;
+    controleItem[1][28][9] = 1;
+    
+    //////////////////////////////////////////////////SALA 3
+    //Armadilhas
+    controleArmadilha[2][4][38] = 1;
+    controleArmadilha[2][5][37] = 1;
+    controleArmadilha[2][5][38] = 1;
+    controleArmadilha[2][7][7] = 1;
+    controleArmadilha[2][7][10] = 1;
+    controleArmadilha[2][9][6] = 1;
+    controleArmadilha[2][12][41] = 1;
+    controleArmadilha[2][15][3] = 1;
+    controleArmadilha[2][18][25] = 1;
+    controleArmadilha[2][23][17] = 1;
+    controleArmadilha[2][23][18] = 1;
+    controleArmadilha[2][23][31] = 1;
+    controleArmadilha[2][23][34] = 1;
+    controleArmadilha[2][27][47] = 1;
 
         // Sala 3
         {2, 4, 38},
@@ -77,62 +90,30 @@ void verificacao(void)
         {2, 23, 34},
         {2, 27, 47},
 
-        // Sala 4
-        {3, 2, 25},
-        {3, 9, 10},
-        {3, 9, 12},
-        {3, 9, 37},
-        {3, 9, 39},
-        {3, 14, 2},
-        {3, 14, 21},
-        {3, 14, 22},
-        {3, 19, 20},
-        {3, 22, 12},
-        {3, 24, 5},
-        {3, 28, 23},
-        {3, 28, 25},
-        {3, 28, 46},
-    };
-
-    static const PosicaoSala posicoesPocoes[] = {
-        // Sala 1
-        {0, 1, 5},
-        {0, 11, 9},
-        {0, 6, 44},
-        {0, 15, 48},
-        {0, 13, 3},
-        {0, 18, 38},
-        {0, 22, 27},
-
-        // Sala 2
-        {1, 4, 45},
-        {1, 8, 8},
-        {1, 17, 32},
-        {1, 20, 42},
-        {1, 20, 8},
-        {1, 27, 34},
-
-        // Sala 3
-        {2, 3, 25},
-        {2, 8, 1},
-        {2, 12, 34},
-        {2, 8, 25},
-        {2, 15, 4},
-        {2, 21, 37},
-        {2, 26, 25},
-        {2, 27, 2},
-        {2, 4, 37}, // Pegadinha
-
-        // Sala 4
-        {3, 4, 47},
-        {3, 5, 24},
-        {3, 8, 25},
-        {3, 14, 3},
-        {3, 16, 30},
-        {3, 22, 19},
-        {3, 25, 4},
-        {3, 26, 43},
-    };
+    //Itens
+    controleItem[2][1][1] = 1;
+    controleItem[2][4][45] = 1;
+    controleItem[2][12][25] = 1;
+    controleItem[2][19][25] = 1;
+    controleItem[2][21][13] = 1;
+    controleItem[2][28][48] = 1;
+    
+    //////////////////////////////////////////////////SALA 4
+    //Armadilhas
+    controleArmadilha[3][2][25] = 1;
+    controleArmadilha[3][9][10] = 1;
+    controleArmadilha[3][9][12] = 1;
+    controleArmadilha[3][9][37] = 1;
+    controleArmadilha[3][9][39] = 1;
+    controleArmadilha[3][14][2] = 1;
+    controleArmadilha[3][14][21] = 1;
+    controleArmadilha[3][14][22] = 1;
+    controleArmadilha[3][19][20] = 1;
+    controleArmadilha[3][22][12] = 1;
+    controleArmadilha[3][24][5] = 1;
+    controleArmadilha[3][28][23] = 1;
+    controleArmadilha[3][28][25] = 1;
+    controleArmadilha[3][28][46] = 1;
 
     static const PosicaoSala posicoesItens[] = {
         // Sala 1
@@ -144,13 +125,13 @@ void verificacao(void)
         {0, 28, 1},
         {0, 28, 48},
 
-        // Sala 2
-        {1, 1, 25},
-        {1, 5, 7},
-        {1, 11, 5},
-        {1, 12, 25},
-        {1, 16, 25},
-        {1, 28, 9},
+    //Itens
+    controleItem[3][1][1] = 1;
+    controleItem[3][5][26] = 1;
+    controleItem[3][9][4] = 1;
+    controleItem[3][16][19] = 1;
+    controleItem[3][19][23] = 1;
+    controleItem[3][28][24] = 1;
 
         // Sala 3
         {2, 1, 1},
