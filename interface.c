@@ -24,7 +24,7 @@ void mostrar_subMenu(void){
 }
 
 void salvarRanking(void){
-    printf("Digite seu nome para salvar no ranking: ");
+    printf("\nDigite seu nome para salvar no ranking: ");
     char nome[20];
     scanf("%19s", nome);
     FILE *arqRanking = fopen("ranking.txt", "a");
@@ -36,8 +36,8 @@ void salvarRanking(void){
     fclose(arqRanking);
 }
 
-void mostrar_ranking(const char *txtRanking){
-    FILE *arqRanking = fopen(txtRanking, "r");
+void mostrar_ranking(){
+    FILE *arqRanking = fopen("ranking.txt", "r");
     // valida se o arquivo foi aberto corretamente
     if(arqRanking == NULL){
         printf("Erro ao abrir o arquivo ou arquivo inexistente\n");
