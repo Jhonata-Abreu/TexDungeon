@@ -201,12 +201,16 @@ void des_masmorra(char mapa[ALTURA][LARGURA + 1], COORD *pos)
     printf("Turno: %d\n", personagem.turno);
     printf("INFOS:\n");
     printf("Vida: ");
+    
     for (int i = 0; i < personagem.barravida; i++) {
         printf("■ ");
     }
-    
+
     printf("\nPoções: %d\n", personagem.bolsa.Pocao);
-    
+
+    printf("\nM: Menu Pressione ESC para sair.\n"); 
+    printf("\nMover:  W, A, S,D .F : Poções.\n");
+    fflush(stdout);
     switch (acao) {
         case ITEM_COLETADO:
             printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]);
