@@ -14,6 +14,7 @@ jogador personagem;
 int manterjogo, NumItem = 0, Ctrl;
 int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
+char salvar;
 
 //Definindo os pontos em que há itens, poções ou armadilhas.
 void verificacao(){
@@ -138,10 +139,62 @@ int main()
             if(scanf("%d", &opt) != 1){
                 while(getchar() != '\n');
                 printf("opcao invalida\n");
+<<<<<<< Updated upstream
                 }
             if(opt == 1){
                 mostrar_menu();
                 continue;
+=======
+                }            
+        }
+
+        if (ganhar_perder == 0 || ganhar_perder == 1) {
+            opt = 4;
+        }
+        
+    }while(opt != 4);
+    
+    system("cls");
+    personagem.pontos = (( ((NumItem + 1) * 40) - (personagem.turno/5) ) + (personagem.bolsa.Pocao * 20));
+    int pontos;
+    
+    if (ganhar_perder == 0) {
+        printf("Você morreu, mais cuidado com as armadilhas\n");
+        printf("Turnos jogados: %d\n", personagem.turno);
+        printf("Itens coletados: %d\n", (NumItem + 1));
+        printf("Pontos obtidos: %d", personagem.pontos);
+        salvarRanking();
+    } else if (ganhar_perder == 1) {
+        
+        int estrelas = 0;
+        printf("Você chegou ao fim, meus parabens\n");
+        printf("Turnos jogados: %d\n", personagem.turno);
+        printf("Pontos obtidos: %d\n", personagem.pontos);
+        printf("Itens coletados: %d\n", (NumItem + 1));
+        printf("Estrelas obtidas:\n ");
+        salvarRanking();
+
+        //Condições para ganhar estrelas
+        if ((NumItem + 1) == 13) {
+            estrelas++;
+        }
+        
+        if (personagem.turno <= 2700) {
+            estrelas++;
+        }
+        
+        if (personagem.pontos >= 460) {
+            //Se a pessoa pegar os 25 itens, ela fica com 1000 pontos, se chegar no fim antes dos 2700 turnos, consegue a ultima estrela. Pois precisa de 460 
+            //Talvez alguns itens a menos, já que cada poção vale 20 pontos( Itens valem 40)
+            estrelas++;
+        }
+        
+        if (estrelas == 0) {
+            printf("☆ ☆ ☆");
+        } else {
+            for (int i = 0; i < estrelas; i++) {
+                printf("★ ");
+>>>>>>> Stashed changes
             }
             
         }

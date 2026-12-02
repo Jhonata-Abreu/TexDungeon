@@ -23,6 +23,19 @@ void mostrar_subMenu(void){
     printf("========================\n");
 }
 
+void salvarRanking(void){
+    printf("Digite seu nome para salvar no ranking: ");
+    char nome[20];
+    scanf("%19s", nome);
+    FILE *arqRanking = fopen("ranking.txt", "a");
+    if(arqRanking == NULL){
+        printf("Erro ao abrir o arquivo de ranking\n");
+        return;
+    }
+    fprintf(arqRanking, "Nome: %s | Pontos: %d | Itens coletados: %d | Turnos jogados: %d\n", nome, personagem.pontos, (NumItem + 1), personagem.turno);
+    fclose(arqRanking);
+}
+
 void mostrar_ranking(const char *txtRanking){
     FILE *arqRanking = fopen(txtRanking, "r");
     // valida se o arquivo foi aberto corretamente

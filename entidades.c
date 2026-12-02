@@ -3,7 +3,12 @@
 #include <stdbool.h>
 #include "interface.h"
 #include "jogo.h"
+<<<<<<< Updated upstream
 
+=======
+#include "entidades.h"
+//[Y][X]
+>>>>>>> Stashed changes
 // definição da masmorra como uma matriz global
 Sala salas[MAX_SALAS] =
 {
@@ -188,7 +193,7 @@ void mov(COORD *pos)
         valida_turno = 1;
     }
     if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) { // Sai do jogo se a tecla ESC for pressionada
-        printf("deseja salvar o jogo ?");
+        printf("deseja salvar o jogo ? (s/n)");
         scanf(" %c", &salvar);
         if (salvar == 's' || salvar == 'S') //salva o jogo em um arquivo txt
         {
