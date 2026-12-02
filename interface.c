@@ -22,6 +22,7 @@ bool ler_linha(char texto[], int capacidade)
     return true;
 }
 
+// Função que exibe o menu principal do jogo, permitindo ao jogador iniciar uma nova partida, carregar um jogo salvo, consultar o ranking ou sair do jogo
 int ler_opcao_menu(void)
 {
     system("cls");
@@ -44,6 +45,7 @@ int ler_opcao_menu(void)
     return opcao >= 1 && opcao <= 4 && *fim == '\0' ? (int)opcao : 0;
 }
 
+// Função que lê os comandos do jogador, incluindo movimento, sair do jogo, usar poção e abrir inventário
 Comandos ler_comandos(void)
 {
     return (Comandos){
@@ -55,10 +57,11 @@ Comandos ler_comandos(void)
     };
 }
 
+// solicita ao jogador se deseja salvar o jogo, retornando verdadeiro se a resposta for afirmativa e falso caso contrário
 bool confirmar_save(void)
 {
     printf("Deseja salvar o jogo? [S/N] ");
-    fflush(stdout);
+    fflush(stdout); // Garante que a mensagem seja exibida antes da entrada do usuário
 
     char entrada[64];
     if (!ler_linha(entrada, sizeof entrada)) {
@@ -71,6 +74,7 @@ bool confirmar_save(void)
     return *resposta == 's' || *resposta == 'S';
 }
 
+// mostra os itens coletados pelo jogador, incluindo o número de poções e os nomes dos itens, com base na quantidade fornecida
 void mostrar_inventario(const inventario *bolsa, int quantidade)
 {
     system("cls");
@@ -85,9 +89,10 @@ void mostrar_inventario(const inventario *bolsa, int quantidade)
     system("cls");
 }
 
+// mostra o ranking de pontos obtidos pelos jogadores
 void mostrar_ranking(const int pontos[], size_t quantidade)
 {
-    puts("\nRanking de pontos");
+    puts("\n=====Ranking======\n");
     if (quantidade == 0) {
         puts("Nenhuma partida registrada.");
         return;
@@ -97,6 +102,7 @@ void mostrar_ranking(const int pontos[], size_t quantidade)
     }
 }
 
+// mostra o resultado final da partida, incluindo vitória ou derrota, turnos jogados, itens coletados, pontos obtidos e estrelas obtidas
 void mostrar_resultado(const ResultadoPartida *resultado)
 {
     puts(resultado->vitoria ? "Você chegou ao fim, parabéns!" :
