@@ -164,11 +164,13 @@ void des_masmorra(COORD *pos)
 
                 //Se estiver em um item
                 if (controleItem[salaAtual][i][j] == 1) {
-                    
-                    controleItem[salaAtual][i][j] = 2;
-                    NumItem++;
-                    Ctrl = 1;
-                    
+                    if (NumItem < MAX_ITENS - 1) {
+                        controleItem[salaAtual][i][j] = 2;
+                        NumItem++;
+                        acao = ITEM_COLETADO;
+                    } else {
+                        acao = INVENTARIO_CHEIO;
+                    }
                 } else if (controleItem[salaAtual][i][j] == 2) {
                     acao = ITEM_JA_COLETADO;
                 }
@@ -216,11 +218,8 @@ void des_masmorra(COORD *pos)
         case ITEM_COLETADO:
             printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]);
             Sleep(1000);
-            Ctrl = 0;
-            system("pause");
-            system("cls");
-                    
-        } else { 
+            break;
+        case ITEM_JA_COLETADO:
             printf("Esse item já foi pego.\n\n");
             Sleep(100);
             break;

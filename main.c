@@ -12,150 +12,22 @@
 
 jogador personagem;
 int manterjogo, NumItem = -1, ganhar_perder = -1;
-int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
-int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
-
-typedef struct {
-    int sala;
-    int linha;
-    int coluna;
-} PosicaoSala;
-
-static void marcarPosicoes(int mapa[][ALTURA][LARGURA],
-                           int controle[][ALTURA][LARGURA],
-                           const PosicaoSala posicoes[], size_t quantidade)
-{
-    for (size_t i = 0; i < quantidade; i++) {
-        PosicaoSala posicao = posicoes[i];
-        mapa[posicao.sala][posicao.linha][posicao.coluna] = 1;
-        controle[posicao.sala][posicao.linha][posicao.coluna] = 1;
-    }
-}
+int controleItem[MAX_SALAS][ALTURA][LARGURA];
+int controleArmadilha[MAX_SALAS][ALTURA][LARGURA];
+int controleVida[MAX_SALAS][ALTURA][LARGURA];
 
 void verificacao(void)
 {
-    static const PosicaoSala posicoesArmadilhas[] = {
-        // Sala 1
-        {0, 25, 27},
-        {0, 25, 26},
-        {0, 19, 27},
-        {0, 19, 26},
-        {0, 22, 1},
-        {0, 7, 7},
-        {0, 12, 34},
-        {0, 14, 14},
-        {0, 23, 42},
-        {0, 7, 46},
-        {0, 27, 16},
-        {0, 15, 3},
-
-    //Itens
-    controleItem[1][1][25] = 1;
-    controleItem[1][5][7] = 1;
-    controleItem[1][11][5] = 1;
-    controleItem[1][12][25] = 1;
-    controleItem[1][16][25] = 1;
-    controleItem[1][28][9] = 1;
-    
-    //////////////////////////////////////////////////SALA 3
-    //Armadilhas
-    controleArmadilha[2][4][38] = 1;
-    controleArmadilha[2][5][37] = 1;
-    controleArmadilha[2][5][38] = 1;
-    controleArmadilha[2][7][7] = 1;
-    controleArmadilha[2][7][10] = 1;
-    controleArmadilha[2][9][6] = 1;
-    controleArmadilha[2][12][41] = 1;
-    controleArmadilha[2][15][3] = 1;
-    controleArmadilha[2][18][25] = 1;
-    controleArmadilha[2][23][17] = 1;
-    controleArmadilha[2][23][18] = 1;
-    controleArmadilha[2][23][31] = 1;
-    controleArmadilha[2][23][34] = 1;
-    controleArmadilha[2][27][47] = 1;
-
-        // Sala 3
-        {2, 4, 38},
-        {2, 5, 37},
-        {2, 5, 38},
-        {2, 7, 7},
-        {2, 7, 10},
-        {2, 9, 6},
-        {2, 12, 41},
-        {2, 15, 3},
-        {2, 18, 25},
-        {2, 23, 17},
-        {2, 23, 18},
-        {2, 23, 31},
-        {2, 23, 34},
-        {2, 27, 47},
-
-    //Itens
-    controleItem[2][1][1] = 1;
-    controleItem[2][4][45] = 1;
-    controleItem[2][12][25] = 1;
-    controleItem[2][19][25] = 1;
-    controleItem[2][21][13] = 1;
-    controleItem[2][28][48] = 1;
-    
-    //////////////////////////////////////////////////SALA 4
-    //Armadilhas
-    controleArmadilha[3][2][25] = 1;
-    controleArmadilha[3][9][10] = 1;
-    controleArmadilha[3][9][12] = 1;
-    controleArmadilha[3][9][37] = 1;
-    controleArmadilha[3][9][39] = 1;
-    controleArmadilha[3][14][2] = 1;
-    controleArmadilha[3][14][21] = 1;
-    controleArmadilha[3][14][22] = 1;
-    controleArmadilha[3][19][20] = 1;
-    controleArmadilha[3][22][12] = 1;
-    controleArmadilha[3][24][5] = 1;
-    controleArmadilha[3][28][23] = 1;
-    controleArmadilha[3][28][25] = 1;
-    controleArmadilha[3][28][46] = 1;
-
-    static const PosicaoSala posicoesItens[] = {
-        // Sala 1
-        {0, 5, 22},
-        {0, 4, 41},
-        {0, 8, 22},
-        {0, 11, 34},
-        {0, 20, 5},
-        {0, 28, 1},
-        {0, 28, 48},
-
-    //Itens
-    controleItem[3][1][1] = 1;
-    controleItem[3][5][26] = 1;
-    controleItem[3][9][4] = 1;
-    controleItem[3][16][19] = 1;
-    controleItem[3][19][23] = 1;
-    controleItem[3][28][24] = 1;
-
-        // Sala 3
-        {2, 1, 1},
-        {2, 4, 45},
-        {2, 12, 25},
-        {2, 19, 25},
-        {2, 21, 13},
-        {2, 28, 48},
-
-        // Sala 4
-        {3, 1, 1},
-        {3, 5, 26},
-        {3, 9, 4},
-        {3, 16, 19},
-        {3, 19, 23},
-        {3, 28, 24},
-    };
-
-    marcarPosicoes(armadilhas, controleArmadilha, posicoesArmadilhas,
-                   sizeof posicoesArmadilhas / sizeof posicoesArmadilhas[0]);
-    marcarPosicoes(localvida, controleVida, posicoesPocoes,
-                   sizeof posicoesPocoes / sizeof posicoesPocoes[0]);
-    marcarPosicoes(itens, controleItem, posicoesItens,
-                   sizeof posicoesItens / sizeof posicoesItens[0]);
+    for (int sala = 0; sala < MAX_SALAS; sala++) {
+        for (int linha = 0; linha < ALTURA; linha++) {
+            for (int coluna = 0; coluna < LARGURA; coluna++) {
+                char casa = salas[sala].mapa[linha][coluna];
+                controleItem[sala][linha][coluna] = (casa == 'c');
+                controleArmadilha[sala][linha][coluna] = (casa == 'A');
+                controleVida[sala][linha][coluna] = (casa == 'v');
+            }
+        }
+    }
 }
 
 int main()
@@ -201,7 +73,8 @@ int main()
         if(opt == 1){
             // Lógica para iniciar nova partida
             manterjogo = 1;
-            ocultar_cur();
+            NumItem = -1;
+            preparar_console();
             verificacao();
             system("cls");
             while (manterjogo)
@@ -224,7 +97,7 @@ int main()
 
             }
 
-            while (fscanf(save, "%d %d %d %d %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
+            while (fscanf(save, "%hd %hd %d %hd %hd %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao.X, &personagem.posicao.Y, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
             {
                 manterjogo = 1;
                 preparar_console();
@@ -260,7 +133,6 @@ int main()
     
     system("cls");
     personagem.pontos = (( ((NumItem + 1) * 40) - (personagem.turno/5) ) + (personagem.bolsa.Pocao * 20));
-    int pontos;
     
     if (ganhar_perder == 0) {
         printf("Você morreu, mais cuidado com as armadilhas\n");
