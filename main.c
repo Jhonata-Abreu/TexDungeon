@@ -180,7 +180,6 @@ void verificacao(void)
 int main()
 {
     
-    verificacao();
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
     static const char nomesItens[][sizeof personagem.bolsa.item[0]] = {
         "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa",
@@ -221,7 +220,8 @@ int main()
         if(opt == 1){
             // Lógica para iniciar nova partida
             manterjogo = 1;
-            preparar_console();
+            ocultar_cur();
+            verificacao();
             system("cls");
             while (manterjogo)
             {
@@ -286,6 +286,7 @@ int main()
         printf("Turnos jogados: %d\n", personagem.turno);
         printf("Itens coletados: %d\n", (NumItem + 1));
         printf("Pontos obtidos: %d", personagem.pontos);
+        printf("\n\n");
     
     } else if (ganhar_perder == 1) {
         
@@ -294,7 +295,6 @@ int main()
         printf("Turnos jogados: %d\n", personagem.turno);
         printf("Pontos obtidos: %d\n", personagem.pontos);
         printf("Itens coletados: %d\n", (NumItem + 1));
-        printf("Estrelas obtidas:\n ");
 
         //Condições para ganhar estrelas
         if ((NumItem + 1) >= 13) {
@@ -311,20 +311,20 @@ int main()
             estrelas++;
         }
         
+        printf("\nEstrelas obtidas: %d\n ", estrelas);
         if (estrelas == 0) {
             printf("☆ ☆ ☆");
+            printf("\n\n");
         } else {
             for (int i = 0; i < estrelas; i++) {
                 printf("★ ");
             }
-            
+            printf("\n\n");
         }
         
     }
-    printf("\n");
     
-    printf("\nJogo encerrado.\n");
-
+    printf("Jogo encerrado.\n");
 
     return 0;
 }

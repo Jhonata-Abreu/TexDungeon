@@ -143,7 +143,8 @@ void des_masmorra(COORD *pos)
                 printf("☭");
 
                 //Se o player estiver em uma armadilha
-                if (armadilhas[salaAtual][i][j] == 1 && controleArmadilha[salaAtual][i][j] == 1) {
+                if (controleArmadilha[salaAtual][i][j] == 1) {
+
                     controleArmadilha[salaAtual][i][j] = 2;
                     personagem.barravida -= 2;
                     acao = ARMADILHA_ATIVADA;
@@ -151,7 +152,8 @@ void des_masmorra(COORD *pos)
                 }
 
                 //Se estiver em uma poção
-                if (localvida[salaAtual][i][j] == 1 && controleVida[salaAtual][i][j] == 1) {
+                if (controleVida[salaAtual][i][j] == 1) {
+
                     controleVida[salaAtual][i][j] = 2;
                     personagem.bolsa.Pocao += 1;
                     acao = POCAO_COLETADA;
@@ -161,14 +163,12 @@ void des_masmorra(COORD *pos)
                 }
 
                 //Se estiver em um item
-                if (itens[salaAtual][i][j] == 1 && controleItem[salaAtual][i][j] == 1) {
-                    if (NumItem < MAX_ITENS - 1) {
-                        controleItem[salaAtual][i][j] = 2;
-                        NumItem++;
-                        acao = ITEM_COLETADO;
-                    } else {
-                        acao = INVENTARIO_CHEIO;
-                    }
+                if (controleItem[salaAtual][i][j] == 1) {
+                    
+                    controleItem[salaAtual][i][j] = 2;
+                    NumItem++;
+                    Ctrl = 1;
+                    
                 } else if (controleItem[salaAtual][i][j] == 2) {
                     acao = ITEM_JA_COLETADO;
                 }
@@ -198,6 +198,7 @@ void des_masmorra(COORD *pos)
         }
         printf("\n");
     }
+
     printf("Turno: %d\n", personagem.turno);
     printf("INFOS:\n");
     printf("Vida: ");
@@ -214,9 +215,12 @@ void des_masmorra(COORD *pos)
     switch (acao) {
         case ITEM_COLETADO:
             printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]);
-            Sleep(1500);
-            break;
-        case ITEM_JA_COLETADO:
+            Sleep(1000);
+            Ctrl = 0;
+            system("pause");
+            system("cls");
+                    
+        } else { 
             printf("Esse item já foi pego.\n\n");
             Sleep(100);
             break;
