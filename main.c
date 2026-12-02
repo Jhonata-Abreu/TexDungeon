@@ -4,9 +4,9 @@
 #include"interface.h"
 #include"entidades.h"
 #include"jogo.h"
-//-Wall -Wextra -pedantic
+
 /*
-    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11  main.c interface.c entidades.c -o app.exe
+    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 -Wall -Wextra -pedantic main.c interface.c entidades.c -o app.exe
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
@@ -60,8 +60,6 @@ int main()
      // loop para menu de navegação
     do{
         mostrar_menu();
-       
-        
         if(scanf("%d", &opt) != 1 || opt > 4 || opt < 1){
 
             while(getchar() != '\n');
@@ -70,59 +68,49 @@ int main()
             continue;
         }
 
-        if(opt == 1){
-            // Lógica para iniciar nova partida
-            manterjogo = 1;
+        if (opt == 1) {
             NumItem = -1;
-            preparar_console();
             verificacao();
-            system("cls");
-            while (manterjogo)
-            {
-                ////////////////////////////////////////////////////////////////////////////////////
-                des_masmorra(&pos);
-                mov(&pos);
-                Sleep(100);
-                ////////////////////////////////////////////////////////////////////////////////////
-            }
+            executar_partida(&pos);
         }
-        //opção 2 do menu, recarrega o jogo salvo
-        if (opt == 2)
-        {
-            FILE* save;
-            save = fopen("saves.txt", "r");
-            if (save == NULL)
-            {
+
+        if (opt == 2) {
+            FILE *save = fopen("saves.txt", "r");
+            if (save == NULL) {
                 printf("erro ao abrir o save ou save inexistente\n");
-
+                continue;
             }
 
-            while (fscanf(save, "%hd %hd %d %hd %hd %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao.X, &personagem.posicao.Y, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
-            {
-                manterjogo = 1;
-                preparar_console();
-                system("cls");
-                while (manterjogo)
-                {
-                    ////////////////////////////////////////////////////////////////////////////////////
-                    des_masmorra(&pos);
-                    mov(&pos);
-                    Sleep(100);
-                    ////////////////////////////////////////////////////////////////////////////////////
-                }
-            }
-            
+            COORD posicao_salva;
+            jogador jogador_salvo = personagem;
+            int sala_salva, ultimo_item_salvo;
+            int campos_lidos = fscanf(save, "%hd %hd %d %hd %hd %d %d %d %d %d",
+                                     &posicao_salva.X, &posicao_salva.Y, &jogador_salvo.pontos,
+                                     &jogador_salvo.posicao.X, &jogador_salvo.posicao.Y,
+                                     &jogador_salvo.turno, &jogador_salvo.barravida,
+                                     &jogador_salvo.bolsa.Pocao, &sala_salva, &ultimo_item_salvo);
             fclose(save);
-            
+
+            if (campos_lidos != 10 ||
+                posicao_salva.X < 0 || posicao_salva.X >= LARGURA ||
+                posicao_salva.Y < 0 || posicao_salva.Y >= ALTURA ||
+                sala_salva < 0 || sala_salva >= MAX_SALAS ||
+                ultimo_item_salvo < -1 || ultimo_item_salvo >= MAX_ITENS) {
+                printf("Erro ao ler o save.\n");
+                continue;
+            }
+
+            pos = posicao_salva;
+            personagem = jogador_salvo;
+            salaAtual = sala_salva;
+            NumItem = ultimo_item_salvo;
+            executar_partida(&pos);
         }
-        
+
         // opção 3 do menu, mostra o ranking e o submenu
         if(opt == 3){
             mostrar_ranking(textRanking); // Chama a função mostrar_ranking com um parametro string
-            if(scanf("%d", &opt) != 1){
-                while(getchar() != '\n');
-                printf("opcao invalida\n");
-                }            
+            system("pause");         
         }
 
         if (ganhar_perder == 0 || ganhar_perder == 1) {
@@ -132,38 +120,24 @@ int main()
     }while(opt != 4);
     
     system("cls");
-    personagem.pontos = (( ((NumItem + 1) * 40) - (personagem.turno/5) ) + (personagem.bolsa.Pocao * 20));
+    int itens_coletados = NumItem + 1;
+    personagem.pontos = calcular_pontuacao(itens_coletados, personagem.turno, personagem.bolsa.Pocao);
     
     if (ganhar_perder == 0) {
         printf("Você morreu, mais cuidado com as armadilhas\n");
         printf("Turnos jogados: %d\n", personagem.turno);
-        printf("Itens coletados: %d\n", (NumItem + 1));
+        printf("Itens coletados: %d\n", itens_coletados);
         printf("Pontos obtidos: %d", personagem.pontos);
         printf("\n\n");
     
     } else if (ganhar_perder == 1) {
         
-        int estrelas = 0;
         printf("Você chegou ao fim, meus parabens\n");
         printf("Turnos jogados: %d\n", personagem.turno);
         printf("Pontos obtidos: %d\n", personagem.pontos);
-        printf("Itens coletados: %d\n", (NumItem + 1));
+        printf("Itens coletados: %d\n", itens_coletados);
 
-        //Condições para ganhar estrelas
-        if ((NumItem + 1) >= 13) {
-            estrelas++;
-        }
-        
-        if (personagem.turno <= 2700) {
-            estrelas++;
-        }
-        
-        if (personagem.pontos >= 460) {
-            //Se a pessoa pegar os 25 itens, ela fica com 1000 pontos, se chegar no fim antes dos 2700 turnos, consegue a ultima estrela. Pois precisa de 460 
-            //Talvez alguns itens a menos, já que cada poção vale 20 pontos( Itens valem 40)
-            estrelas++;
-        }
-        
+        int estrelas = calcular_estrelas(itens_coletados, personagem.turno, personagem.pontos);
         printf("\nEstrelas obtidas: %d\n ", estrelas);
         if (estrelas == 0) {
             printf("☆ ☆ ☆");

@@ -16,5 +16,7 @@ void preparar_console(void);
 bool linhaVisao(int alvoX, int alvoY);
 void trocarSala(int *salaAtual, COORD *pos);
 
+void executar_partida(COORD *posicao);
+
 
 #endif

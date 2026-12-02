@@ -187,6 +187,17 @@ Sala salas[MAX_SALAS] =
     }
 };
 
+int calcular_pontuacao(int itens_coletados, int turnos, int pocoes)
+{
+    return itens_coletados * 40 - turnos / 5 + pocoes * 20;
+}
+
+int calcular_estrelas(int itens_coletados, int turnos, int pontos)
+{
+    // Cada critério satisfeito vale uma estrela.
+    return (itens_coletados >= 13) + (turnos <= 2700) + (pontos >= 460);
+}
+
 // Função para movimentar o personagem na masmorra
 void mov(COORD *pos)
 {

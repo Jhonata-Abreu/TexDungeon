@@ -3,6 +3,9 @@
 
 #include "jogo.h"
 
+int calcular_pontuacao(int itens_coletados, int turnos, int pocoes);
+int calcular_estrelas(int itens_coletados, int turnos, int pontos);
+
 // Função para movimentar o personagem na masmorra.
 void mov(COORD *pos);
 

@@ -256,3 +256,16 @@ void preparar_console(void)
         SetConsoleCursorInfo(saida, &cursorinfo);
     }
 }
+
+void executar_partida(COORD *posicao)
+{
+    manterjogo = 1;
+    preparar_console();
+    system("cls");
+
+    while (manterjogo) {
+        des_masmorra(posicao);
+        mov(posicao);
+        Sleep(100);
+    }
+}
