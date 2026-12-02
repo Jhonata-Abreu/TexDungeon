@@ -156,8 +156,7 @@ void verificacao(){
 
 int main()
 {
-    
-    verificacao();
+
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
     char matriz_pers[25][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
                                  "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
@@ -191,6 +190,7 @@ int main()
             // Lógica para iniciar nova partida
             manterjogo = 1;
             ocultar_cur();
+            verificacao();
             system("cls");
             while (manterjogo)
             {
@@ -201,25 +201,6 @@ int main()
                 ////////////////////////////////////////////////////////////////////////////////////
             }
         }
-                    // Lógica para iniciar nova partida
-//                     ocultar_cur();
-//                     system("cls");
-
-//                     des_masmorra(salas[salaAtual].mapa, &pos);
-//                     while (1)
-//                     {
-//                         COORD pos_Anterior = pos;
-//                         int salaAnterior = salaAtual;
-//                         mov(&pos);
-//                         if (pos_Anterior.X !=  pos.X || pos_Anterior. Y != pos.Y || salaAnterior != salaAtual)
-//                         {
-//                             des_masmorra(salas[salaAtual].mapa, &pos);
-//                         }
-                    
-                        
-//                         Sleep(100);
-//                     }
-//                 }
 
         //opção 3 do menu, recarrega o jogo salvo
         if (opt == 2)
@@ -250,7 +231,7 @@ int main()
             fclose(save);
             
         }
-        
+      
         // opção 3 do menu, mostra o ranking e o submenu
         if(opt == 3){
             mostrar_ranking(textRanking); // Chama a função mostrar_ranking com um parametro string
