@@ -132,7 +132,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
     SetConsoleCursorPosition(hsaid,coord);//Move o cursor para canto superior esquerdo do console
 
     atualizarVisao(); // Atualiza o campo de visão antes de desenhar a masmorra
-    printf("\nM: Menu Pressione ESC para sair.\n"); 
+    printf("\nM: Menu. Pressione ESC para sair.\n"); 
     printf("\nMover:  W, A, S,D .F : Poções.\n");
     printf("\n");
     
