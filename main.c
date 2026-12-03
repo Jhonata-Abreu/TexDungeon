@@ -2,18 +2,17 @@
 #include<stdlib.h>
 #include<string.h>
 #include"interface.h"
-#include"jogo.h"
 #include"entidades.h"
+#include"jogo.h"
 
 /*
     Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 main.c interface.c entidades.c -o app.exe
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
-char salvar;
-int NumItem = -1;
-int ganhar_perder = -1;
 jogador personagem;
+char salvar;
+
 //Definindo os pontos em que há itens, poções ou armadilhas.
 void verificacao(){
     
@@ -195,8 +194,8 @@ int main()
             while (manterjogo)
             {
                 ////////////////////////////////////////////////////////////////////////////////////
-                des_masmorra(&pos, controleItem, controleArmadilha, controleVida, &NumItem, &personagem);
-                mov(&pos, &manterjogo, &ganhar_perder, &NumItem, &personagem);
+                des_masmorra(&pos, controleItem, controleArmadilha, controleVida, &NumItem);
+                mov(&pos, &manterjogo, &ganhar_perder, &NumItem);
                 Sleep(100);
                 ////////////////////////////////////////////////////////////////////////////////////
             }

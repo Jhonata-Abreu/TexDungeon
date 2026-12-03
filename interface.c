@@ -169,7 +169,7 @@ void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArma
                 if (localItem[salaAtual][i][j] == 1) {
                     
                     localItem[salaAtual][i][j] = 2;
-                    *quant++;
+                    (*quant)++;
                     Ctrl = 1;
                     
                 } else if (localItem[salaAtual][i][j] == 2) {
