@@ -132,7 +132,10 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
     SetConsoleCursorPosition(hsaid,coord);//Move o cursor para canto superior esquerdo do console
 
     atualizarVisao(); // Atualiza o campo de visão antes de desenhar a masmorra
-
+    printf("\nM: Menu Pressione ESC para sair.\n"); 
+    printf("\nMover:  W, A, S,D .F : Poções.\n");
+    printf("\n");
+    
     for(i = 0; i < ALTURA; i++ )
     {
         for(j = 0; j < LARGURA; j++)
@@ -199,13 +202,15 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
     }
     printf("Turno: %d\n", personagem.turno);
     printf("INFOS:\n");
+
     printf("Vida: ");
+
     for (int i = 0; i < personagem.barravida; i++) {
         printf("■ ");
     }
     
     printf("\nPoções: %d\n", personagem.bolsa.Pocao);
-    
+    fflush(stdout);
     //Caso a pessoa já tenha passado pelo ponto de poção, armadilha ou item
     if (jaRealizado == 1) {
         if (Ctrl == 1)

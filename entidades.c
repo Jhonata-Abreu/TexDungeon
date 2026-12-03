@@ -194,7 +194,7 @@ void mov(COORD *pos)
     int valida_turno = 0;
     int n_posx = pos->X;// declaração da variável que guarda a posição no x do jogador
     int n_posy = pos->Y; 
-    char salvar;
+    char salvar; 
 
     if(personagem.barravida <= 0){ 
         manterjogo = 0;
