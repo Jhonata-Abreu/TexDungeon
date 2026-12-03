@@ -6,7 +6,7 @@
 #include"jogo.h"
 
 /*
-    Comando para compilar no terminal(copiar e colar no terminal): cc -std=c11 -Wall -Wextra -pedantic main.c interface.c entidades.c -o app.exe
+    Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 -Wall -Wextra -pedantic main.c interface.c entidades.c -o app.exe
     Comando para executar(copiar e colar no terminal):  
 */
 
@@ -433,7 +433,7 @@ int main()
 
             }
 
-            while (fscanf(save, "%d %d %d %d %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
+            while (fscanf(save, "%hd %hd %d %hd %hd %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao.X, &personagem.posicao.Y, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
             {
                 manterjogo = 1;
                 ocultar_cur();
