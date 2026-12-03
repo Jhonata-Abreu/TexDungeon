@@ -1,8 +1,8 @@
 #include <windows.h>
 #include <stdio.h>
 #include <stdbool.h>
-#include "interface.h"
 #include "jogo.h"
+#include "interface.h"
 #include "entidades.h"
 //[Y][X]
 // definição da masmorra como uma matriz global
@@ -189,16 +189,16 @@ Sala salas[MAX_SALAS] =
 };
 
 // Função para movimentar o personagem na masmorra
-void mov(COORD *pos)
+void mov(COORD *pos, int *continuarjogo, int *vit_der, int *quant, jogador *py)
 {
     int valida_turno = 0;
     int n_posx = pos->X;// declaração da variável que guarda a posição no x do jogador
     int n_posy = pos->Y; 
     char salvar;
 
-    if(personagem.barravida <= 0){ 
-        manterjogo = 0;
-        ganhar_perder = 0;
+    if(py->barravida <= 0){ 
+        *continuarjogo = 0;
+        *vit_der = 0;
     }
 
     // Verifica se as teclas A, D, W ou S foram pressionadas e atualiza a posição do personagem
@@ -213,8 +213,8 @@ void mov(COORD *pos)
         
         //Porta final X48 Y27
         if(salaAtual == 3 && pos->X == 48 && pos->Y == 27){ //Se ele estiver de frente para a ultima porta e apertar para a direita, ele ganha
-            manterjogo = 0;
-            ganhar_perder = 1;
+            *continuarjogo = 0;
+            *vit_der = 1;
 
         } else { 
             valida_turno = 1;
@@ -245,20 +245,20 @@ void mov(COORD *pos)
             fprintf(save, "%d\n", personagem.barravida);
             fprintf(save, "%d\n", personagem.bolsa.Pocao);
             fprintf(save, "%d\n", salaAtual);
-            fprintf(save, "%d\n", NumItem);
+            fprintf(save, "%d\n", *quant);
 
             fclose(save);
         }
-        manterjogo = 0;
+        *continuarjogo = 0;
         //reinicialização das variaveis
-        personagem.barravida = 7;
-        personagem.pontos = 0;
-        personagem.bolsa.Pocao = 0;
-        personagem.turno = 0;
+        py->barravida = 7;
+        py->pontos = 0;
+        py->bolsa.Pocao = 0;
+        py->turno = 0;
         salaAtual = 0;
         pos->X = 1;
         pos->Y = 1;
-        NumItem = 0;
+        *quant = 0;
     } 
 
     if (GetAsyncKeyState('F') & 0x8000) {
@@ -309,7 +309,7 @@ void mov(COORD *pos)
     } 
 
     // Verifica se a nova posição está dentro dos limites da masmorra e não é uma parede
-    if ( n_posx >= 0 && n_posx < LARGURA && ganhar_perder == -1 &&
+    if ( n_posx >= 0 && n_posx < LARGURA && *vit_der == -1 &&
     n_posy >= 0 && n_posy < ALTURA && valida_turno == 1 &&
     salas[salaAtual].mapa[n_posy][n_posx] != '#')
     {

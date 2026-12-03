@@ -2,19 +2,18 @@
 #include<stdlib.h>
 #include<string.h>
 #include"interface.h"
-#include"entidades.h"
 #include"jogo.h"
+#include"entidades.h"
 
 /*
     Comando para compilar no terminal(copiar e colar no terminal): gcc -std=c11 main.c interface.c entidades.c -o app.exe
     Comando para executar(copiar e colar no terminal): ./app.exe
 */
 
-jogador personagem;
-int manterjogo, NumItem = -1, Ctrl, ganhar_perder = -1;
-int controleItem[MAX_SALAS][30][51], controleArmadilha[MAX_SALAS][30][51], controleVida[MAX_SALAS][30][51];
 char salvar;
-
+int NumItem = -1;
+int ganhar_perder = -1;
+jogador personagem;
 //Definindo os pontos em que há itens, poções ou armadilhas.
 void verificacao(){
     
@@ -157,6 +156,7 @@ void verificacao(){
 int main()
 {
 
+    int controleItem[MAX_SALAS][ALTURA][LARGURA + 1], controleArmadilha[MAX_SALAS][ALTURA][LARGURA + 1], controleVida[MAX_SALAS][ALTURA][LARGURA + 1];
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
     char matriz_pers[25][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
                                  "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
@@ -195,13 +195,13 @@ int main()
             while (manterjogo)
             {
                 ////////////////////////////////////////////////////////////////////////////////////
-                des_masmorra(&pos);
-                mov(&pos);
+                des_masmorra(&pos, controleItem, controleArmadilha, controleVida, &NumItem, &personagem);
+                mov(&pos, &manterjogo, &ganhar_perder, &NumItem, &personagem);
                 Sleep(100);
                 ////////////////////////////////////////////////////////////////////////////////////
             }
         }
-/*
+        /*
         //opção 3 do menu, recarrega o jogo salvo
         if (opt == 2)
         {
@@ -221,7 +221,7 @@ int main()
                 while (manterjogo)
                 {
                     ////////////////////////////////////////////////////////////////////////////////////
-                    des_masmorra(salas[salaAtual].mapa, &pos);
+                    des_masmorra(&pos, controleItem, controleArmadilha, controleVida);
                     mov(&pos);
                     Sleep(100);
                     ////////////////////////////////////////////////////////////////////////////////////
@@ -231,7 +231,7 @@ int main()
             fclose(save);
             
         }
-*/    
+        */
         // opção 3 do menu, mostra o ranking e o submenu
         if(opt == 3){
             mostrar_ranking(textRanking); // Chama a função mostrar_ranking com um parametro string

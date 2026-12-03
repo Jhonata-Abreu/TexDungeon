@@ -35,5 +35,16 @@ extern int manterjogo;
 extern jogador personagem;
 extern int NumItem, Ctrl, ganhar_perder;
 
+extern int controleItem[MAX_SALAS][ALTURA][LARGURA + 1], controleArmadilha[MAX_SALAS][ALTURA][LARGURA  + 1], controleVida[MAX_SALAS][ALTURA][LARGURA + 1];
+//Funcionamento:
+/*
+Vou colocar nos pontos que eu definir na matriz, se há algo usando "itens, armadilhas e localvida"
+
+Exemplo: (Tem uma armadilha no ponto X = 8 e Y = 10 da sala 0), logo, armadilha[0][8][10] = 1
+
+Quando a pessoa passar pela primeira vez nesse local, a variavel de controle que tem o mesmo ponto(vai ser inicializada ao inicio do programa)
+vai ser alterada de 0 para 1. Com isso, se a pessoa passar novamente por aquele ponto, vai ser impresso que a armadilha já foi desativada
+(ou que o item/poção já foi pego) 
+*/
 
 #endif
