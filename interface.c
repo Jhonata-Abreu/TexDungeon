@@ -149,7 +149,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 printf("@");
 
                 //Se o player estiver em uma armadilha
-                if (armadilhas[salaAtual][i][j] == 1 && controleArmadilha[salaAtual][i][j] == 1) {
+                if (controleArmadilha[salaAtual][i][j] == 1) {
                     controleArmadilha[salaAtual][i][j] = 2;
                     personagem.barravida -= 2;
                     jaRealizado = 3;  
@@ -157,7 +157,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 }
 
                 //Se estiver em uma poção
-                if (localvida[salaAtual][i][j] == 1 && controleVida[salaAtual][i][j] == 1) {
+                if (controleVida[salaAtual][i][j] == 1) {
                     controleVida[salaAtual][i][j] = 2;
                     personagem.bolsa.Pocao += 1;
 
@@ -166,7 +166,7 @@ void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
                 }
 
                 //Se estiver em um item
-                if (itens[salaAtual][i][j] == 1 && controleItem[salaAtual][i][j] == 1) {
+                if (controleItem[salaAtual][i][j] == 1) {
                     controleItem[salaAtual][i][j] = 2;
                     NumItem++;
                     Ctrl = 1;
