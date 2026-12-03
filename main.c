@@ -12,7 +12,6 @@
 
 jogador personagem;
 int manterjogo, NumItem = -1, Ctrl, ganhar_perder = -1;
-int itens[MAX_SALAS][30][50], armadilhas[MAX_SALAS][30][50], localvida[MAX_SALAS][30][50];
 int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
 char salvar;
 
@@ -160,10 +159,13 @@ int main()
     
     
     SetConsoleOutputCP(65001); //Permite colocar os simbolos na matriz
-    char matriz_pers[25][70] = { "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
-                                 "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
-                                 "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "PC de Fortnite",
-                                 "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Chapéu do Seu Madruga","Ponta de lança que eu fiz no Far Cry Primal"};
+    // matriz de strings com os nomes dos itens do jogador
+    char matriz_pers[25][70] = { 
+        "Tocha", "Espada", "Capa", "Garfo", "Cajado", "Tampa de garrafa", "Pipa feita em 04/07/1791", "Bola", "Macaco hidraulico",
+        "Desodorante de braço esquerdo", "Repimboca da parafuseta", "Omnitrix", "Cubo magico", "GTA IV", "Um Mecanimal de miniatura",
+        "Livro do Stainbrunch", "Bicicleta do Moises", "Amolador de facas feitas aos Domingos",  "PC de Fortnite",
+        "Escudo de Ankh", "Gume do infinito", "Mousepad da pixau", "Lapiseira de caneta", "Chapéu do Seu Madruga","Ponta de lança que eu fiz no Far Cry Primal"
+    };
     
     //Inicializa o jogador
     personagem.barravida = 7;
@@ -213,6 +215,7 @@ int main()
 
             }
 
+            // Lógica para carregar o jogo salvo
             while (fscanf(save, "%hd %hd %d %hd %hd %d %d %d %d %d", &pos.X, &pos.Y, &personagem.pontos, &personagem.posicao.X, &personagem.posicao.Y, &personagem.turno, &personagem.barravida, &personagem.bolsa.Pocao, &salaAtual, &NumItem) != EOF)
             {
                 manterjogo = 1;
@@ -233,18 +236,9 @@ int main()
         // opção 3 do menu, mostra o ranking e o submenu
         if(opt == 3){
             mostrar_ranking(textRanking); // Chama a função mostrar_ranking com um parametro string
-            mostrar_subMenu();
-            if(scanf("%d", &opt) != 1){
-                while(getchar() != '\n');
-                printf("opcao invalida\n");
-                }
-            if(opt == 1){
-                mostrar_menu();
-                continue;
-            }
-            
+            system("pause");
         }
-
+        // sai do laço ao vencer ou perder o jogo
         if (ganhar_perder == 0 || ganhar_perder == 1) {
             opt = 4;
         }
@@ -254,6 +248,7 @@ int main()
     system("cls");
     personagem.pontos = (( ((NumItem + 1) * 40) - (personagem.turno/5) ) + (personagem.bolsa.Pocao * 20));
     
+    // se a pessoa perder, mostra a mensagem de derrota, se ganhar, mostra a mensagem de vitória e as condições para ganhar estrelas
     if (ganhar_perder == 0) {
         printf("Você morreu, mais cuidado com as armadilhas\n");
         printf("Turnos jogados: %d\n", personagem.turno);

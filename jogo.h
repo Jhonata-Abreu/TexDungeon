@@ -14,7 +14,7 @@ typedef struct
 typedef struct {
 
     int Pocao;
-    char item[24][70];
+    char item[25][70];
 
 }inventario;
 

@@ -8,6 +8,8 @@
 COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
 char campo_visao[ALTURA][LARGURA + 1];
 int salaAtual = 0;
+
+// função para mostrar o menu principal do jogo
 void mostrar_menu(void){
     system("cls");
     printf("1-Iniciar nova partida\n");
@@ -17,12 +19,7 @@ void mostrar_menu(void){
     printf("Escolha: ");
 }
 
-void mostrar_subMenu(void){
-    printf("\n========================\n");
-    printf("1-Voltar ao menu\n");
-    printf("========================\n");
-}
-
+// funçao para salvar o ranking do jogador em um arquivo de texto
 void salvarRanking(void){
     printf("\nDigite seu nome para salvar no ranking: ");
     char nome[20];
