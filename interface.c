@@ -122,7 +122,7 @@ void trocarSala(int *salaAtual, COORD *pos) {
 }
 
 // Função para desenhar a masmorra
-void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
+void des_masmorra(COORD *pos)
 {
     SetConsoleOutputCP(65001);// Configura a saída do console do windows para interpretar UTF-8
     
