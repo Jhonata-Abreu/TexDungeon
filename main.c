@@ -187,6 +187,8 @@ int main()
         
         if(scanf("%d", &opt) != 1 || opt > 4 || opt < 1){
             while(getchar() != '\n');
+            printf("Opção inválida. Digite novamente.\n");
+            system("pause");
             continue;
         }
 
