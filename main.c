@@ -12,7 +12,7 @@
 
 jogador personagem;
 int manterjogo, NumItem = -1, Ctrl, ganhar_perder = -1;
-int controleItem[MAX_SALAS][30][50], controleArmadilha[MAX_SALAS][30][50], controleVida[MAX_SALAS][30][50];
+int controleItem[MAX_SALAS][30][51], controleArmadilha[MAX_SALAS][30][51], controleVida[MAX_SALAS][30][51];
 char salvar;
 
 //Definindo os pontos em que há itens, poções ou armadilhas.
@@ -168,7 +168,7 @@ int main()
     personagem.turno = 0;
     personagem.pontos = 0;
     personagem.bolsa.Pocao = 0;
-    for (int i = 0; i < 24; i++) {
+    for (int i = 0; i < 25; i++) {
         strcpy(personagem.bolsa.item[i], matriz_pers[i]);
     }
     
@@ -195,13 +195,13 @@ int main()
             while (manterjogo)
             {
                 ////////////////////////////////////////////////////////////////////////////////////
-                des_masmorra(salas[salaAtual].mapa, &pos);
+                des_masmorra(&pos);
                 mov(&pos);
                 Sleep(100);
                 ////////////////////////////////////////////////////////////////////////////////////
             }
         }
-
+/*
         //opção 3 do menu, recarrega o jogo salvo
         if (opt == 2)
         {
@@ -231,7 +231,7 @@ int main()
             fclose(save);
             
         }
-      
+*/    
         // opção 3 do menu, mostra o ranking e o submenu
         if(opt == 3){
             mostrar_ranking(textRanking); // Chama a função mostrar_ranking com um parametro string
@@ -273,7 +273,7 @@ int main()
         printf("Estrelas obtidas:\n ");
 
         //Condições para ganhar estrelas
-        if ((NumItem + 1) == 13) {
+        if ((NumItem + 1) >= 13) {
             estrelas++;
         }
         

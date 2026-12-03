@@ -126,6 +126,7 @@ void des_masmorra(COORD *pos)
 {
     SetConsoleOutputCP(65001);// Configura a saída do console do windows para interpretar UTF-8
     
+
     int i, j, jaRealizado;// Variávei de controle do loop e de evento
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
     COORD coord = {0, 0};// Variável que coloca a coordenada para o canto superior esquerdo
@@ -143,19 +144,20 @@ void des_masmorra(COORD *pos)
             else if (i == pos->Y && j == pos->X)
             {
                 //Opções de personagem ⛄ ⚓ ⛴ ⛑ ♿ ♞ ♜ ♛ ♚ ☭ ☎ ☢ ☣ ☻
-                printf("@");
+                printf("☭");
 
                 //Se o player estiver em uma armadilha
                 if (controleArmadilha[salaAtual][i][j] == 1) {
+
                     controleArmadilha[salaAtual][i][j] = 2;
                     personagem.barravida -= 2;
-
-                } else if (controleArmadilha[salaAtual][i][j] == 2){
                     jaRealizado = 3;  
+
                 }
 
                 //Se estiver em uma poção
                 if (controleVida[salaAtual][i][j] == 1) {
+
                     controleVida[salaAtual][i][j] = 2;
                     personagem.bolsa.Pocao += 1;
 
@@ -165,6 +167,7 @@ void des_masmorra(COORD *pos)
 
                 //Se estiver em um item
                 if (controleItem[salaAtual][i][j] == 1) {
+                    
                     controleItem[salaAtual][i][j] = 2;
                     NumItem++;
                     Ctrl = 1;
@@ -198,6 +201,7 @@ void des_masmorra(COORD *pos)
         }
         printf("\n");
     }
+
     printf("Turno: %d\n", personagem.turno);
     printf("INFOS:\n");
     printf("Vida: ");
@@ -212,9 +216,9 @@ void des_masmorra(COORD *pos)
         if (Ctrl == 1)
         {
             printf("Você achou um/uma %s\n", personagem.bolsa.item[NumItem]);
-            Sleep(1500);
+            Sleep(1000);
             Ctrl = 0;
-            system("pause"); 
+            system("pause");
             system("cls");
                     
         } else { 

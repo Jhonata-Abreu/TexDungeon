@@ -12,7 +12,7 @@ void mostrar_ranking(const char *txtRanking);
 void salvarRanking(void);
 
 // Funções para desenhar a masmorra e atualizar o campo de visão
-void des_masmorra(char masmorra[ALTURA][LARGURA + 1], COORD *pos);
+void des_masmorra(COORD *pos);
 void atualizarVisao();
 void ocultar_cur();
 bool linhaVisao(int alvoX, int alvoY);
