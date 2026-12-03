@@ -2,11 +2,17 @@
 #define ENTIDADES_H
 #include <windows.h>
 #define MAX_SALAS 4
-#include"jogo.h"
 
 // função para movimentar o personagem na masmorra
-void mov(COORD *pos, int *continuarjogo, int *vit_der, int *quant, jogador *py);
+void mov(COORD *pos, int *continuarjogo, int *vit_der, int *quant);
 
+/*
+preciso que seja salvo
 
+salaAtual
+jogador personagem;
+int NumItem
+
+*/
 
 #endif

@@ -12,7 +12,7 @@ void mostrar_ranking(const char *txtRanking);
 void salvarRanking(void);
 
 // Funções para desenhar a masmorra e atualizar o campo de visão
-void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArmadilha[][ALTURA][LARGURA + 1], int localVida[][ALTURA][LARGURA + 1], int *quant, jogador *py);
+void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArmadilha[][ALTURA][LARGURA + 1], int localVida[][ALTURA][LARGURA + 1], int *quant);
 void atualizarVisao();
 void ocultar_cur();
 bool linhaVisao(int alvoX, int alvoY);

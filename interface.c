@@ -2,10 +2,10 @@
 #include<stdlib.h>
 #include <windows.h>
 #include <stdbool.h>
-#include"jogo.h"
 #include"entidades.h"
+#include"jogo.h"
 
-COORD pos = {1, 1}; // Inicializa a posição do py->no início da masmorra;
+COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
 char campo_visao[ALTURA][LARGURA + 1];
 int salaAtual = 0;
 void mostrar_menu(void){
@@ -22,7 +22,7 @@ void mostrar_subMenu(void){
     printf("1-Voltar ao menu\n");
     printf("========================\n");
 }
-/*
+
 void salvarRanking(void){
     printf("\nDigite seu nome para salvar no ranking: ");
     char nome[20];
@@ -32,10 +32,10 @@ void salvarRanking(void){
         printf("Erro ao abrir o arquivo de ranking\n");
         return;
     }
-    fprintf(arqRanking, "Nome: %s | Pontos: %d | Itens coletados: %d | Turnos jogados: %d\n", nome, py->pontos, (NumItem + 1), py->turno);
+    fprintf(arqRanking, "Nome: %s | Pontos: %d | Itens coletados: %d | Turnos jogados: %d\n", nome, personagem.pontos, (NumItem + 1), personagem.turno);
     fclose(arqRanking);
 }
-*/
+
 void mostrar_ranking(){
     FILE *arqRanking = fopen("ranking.txt", "r");
     // valida se o arquivo foi aberto corretamente
@@ -53,7 +53,7 @@ void mostrar_ranking(){
     fclose(arqRanking);
 }
 
-// Função que verifica se há linha de visão entre o py->e um alvo
+// Função que verifica se há linha de visão entre o personagem e um alvo
 bool linhaVisao(int alvoX, int alvoY){
     int x = pos.X;
     int y = pos.Y;
@@ -122,7 +122,7 @@ void trocarSala(int *salaAtual, COORD *pos) {
 }
 
 // Função para desenhar a masmorra
-void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArmadilha[][ALTURA][LARGURA + 1], int localVida[][ALTURA][LARGURA + 1], int *quant, jogador *py)
+void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArmadilha[][ALTURA][LARGURA + 1], int localVida[][ALTURA][LARGURA + 1], int *quant)
 {
     SetConsoleOutputCP(65001);// Configura a saída do console do windows para interpretar UTF-8
     
@@ -143,14 +143,14 @@ void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArma
             }
             else if (i == pos->Y && j == pos->X)
             {
-                //Opções de py->⛄ ⚓ ⛴ ⛑ ♿ ♞ ♜ ♛ ♚ ☭ ☎ ☢ ☣ ☻
+                //Opções de personagem ⛄ ⚓ ⛴ ⛑ ♿ ♞ ♜ ♛ ♚ ☭ ☎ ☢ ☣ ☻
                 printf("☭");
 
                 //Se o player estiver em uma armadilha
                 if (localArmadilha[salaAtual][i][j] == 1) {
 
                     localArmadilha[salaAtual][i][j] = 2;
-                    py->barravida -= 2;
+                    personagem.barravida -= 2;
                     jaRealizado = 3;  
 
                 }
@@ -159,7 +159,7 @@ void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArma
                 if (localVida[salaAtual][i][j] == 1) {
 
                     localVida[salaAtual][i][j] = 2;
-                    py->bolsa.Pocao += 1;
+                    personagem.bolsa.Pocao += 1;
 
                 } else if (localVida[salaAtual][i][j] == 2) {
                     jaRealizado = 2;
@@ -169,7 +169,7 @@ void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArma
                 if (localItem[salaAtual][i][j] == 1) {
                     
                     localItem[salaAtual][i][j] = 2;
-                    (*quant)++;
+                    *quant++;
                     Ctrl = 1;
                     
                 } else if (localItem[salaAtual][i][j] == 2) {
@@ -202,20 +202,20 @@ void des_masmorra(COORD *pos,int localItem[][ALTURA][LARGURA + 1], int localArma
         printf("\n");
     }
 
-    printf("Turno: %d\n", py->turno);
+    printf("Turno: %d\n", personagem.turno);
     printf("INFOS:\n");
     printf("Vida: ");
-    for (int i = 0; i < py->barravida; i++) {
+    for (int i = 0; i < personagem.barravida; i++) {
         printf("■ ");
     }
     
-    printf("\nPoções: %d\n", py->bolsa.Pocao);
+    printf("\nPoções: %d\n", personagem.bolsa.Pocao);
     
     //Caso a pessoa já tenha passado pelo ponto de poção, armadilha ou item
     if (jaRealizado == 1) {
         if (Ctrl == 1)
         {
-            printf("Você achou um/uma %s\n", py->bolsa.item[*quant]);
+            printf("Você achou um/uma %s\n", personagem.bolsa.item[*quant]);
             Sleep(1000);
             Ctrl = 0;
             system("pause");

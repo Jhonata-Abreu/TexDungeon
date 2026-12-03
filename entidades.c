@@ -1,8 +1,8 @@
 #include <windows.h>
 #include <stdio.h>
 #include <stdbool.h>
-#include "jogo.h"
 #include "interface.h"
+#include "jogo.h"
 #include "entidades.h"
 //[Y][X]
 // definição da masmorra como uma matriz global
@@ -189,14 +189,14 @@ Sala salas[MAX_SALAS] =
 };
 
 // Função para movimentar o personagem na masmorra
-void mov(COORD *pos, int *continuarjogo, int *vit_der, int *quant, jogador *py)
+void mov(COORD *pos, int *continuarjogo, int *vit_der, int *quant)
 {
     int valida_turno = 0;
     int n_posx = pos->X;// declaração da variável que guarda a posição no x do jogador
     int n_posy = pos->Y; 
     char salvar;
 
-    if(py->barravida <= 0){ 
+    if(personagem.barravida <= 0){ 
         *continuarjogo = 0;
         *vit_der = 0;
     }
@@ -251,10 +251,10 @@ void mov(COORD *pos, int *continuarjogo, int *vit_der, int *quant, jogador *py)
         }
         *continuarjogo = 0;
         //reinicialização das variaveis
-        py->barravida = 7;
-        py->pontos = 0;
-        py->bolsa.Pocao = 0;
-        py->turno = 0;
+        personagem.barravida = 7;
+        personagem.pontos = 0;
+        personagem.bolsa.Pocao = 0;
+        personagem.turno = 0;
         salaAtual = 0;
         pos->X = 1;
         pos->Y = 1;
