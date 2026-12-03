@@ -7,7 +7,7 @@
 
 COORD pos = {1, 1}; // Inicializa a posição do personagem no início da masmorra;
 char campo_visao[ALTURA][LARGURA + 1];
-int salaAtual = 3;
+int salaAtual = 0;
 
 // função para mostrar o menu principal do jogo
 void mostrar_menu(void){
