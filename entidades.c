@@ -240,7 +240,8 @@ void mov(COORD *pos)
             fprintf(save, "%d\n", n_posx);
             fprintf(save, "%d\n", n_posy);
             fprintf(save, "%d\n", personagem.pontos);
-            fprintf(save, "%d\n", personagem.posicao);
+            fprintf(save, "%hd\n", personagem.posicao.X);
+            fprintf(save, "%hd\n", personagem.posicao.Y);
             fprintf(save, "%d\n", personagem.turno);
             fprintf(save, "%d\n", personagem.barravida);
             fprintf(save, "%d\n", personagem.bolsa.Pocao);

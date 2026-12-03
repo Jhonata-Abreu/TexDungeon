@@ -170,7 +170,7 @@ int main()
     personagem.turno = 0;
     personagem.pontos = 0;
     personagem.bolsa.Pocao = 0;
-    for (int i = 0; i < 24; i++) {
+    for (int i = 0; i < 25; i++) {
         strcpy(personagem.bolsa.item[i], matriz_pers[i]);
     }
     
@@ -196,34 +196,13 @@ int main()
             system("cls");
             while (manterjogo)
             {
-                ////////////////////////////////////////////////////////////////////////////////////
                 des_masmorra(&pos);
                 mov(&pos);
                 Sleep(100);
-                ////////////////////////////////////////////////////////////////////////////////////
             }
         }
-                    // Lógica para iniciar nova partida
-//                     ocultar_cur();
-//                     system("cls");
 
-//                     des_masmorra(salas[salaAtual].mapa, &pos);
-//                     while (1)
-//                     {
-//                         COORD pos_Anterior = pos;
-//                         int salaAnterior = salaAtual;
-//                         mov(&pos);
-//                         if (pos_Anterior.X !=  pos.X || pos_Anterior. Y != pos.Y || salaAnterior != salaAtual)
-//                         {
-//                             des_masmorra(salas[salaAtual].mapa, &pos);
-//                         }
-                    
-                        
-//                         Sleep(100);
-//                     }
-//                 }
-
-        //opção 3 do menu, recarrega o jogo salvo
+        //opção 2 do menu, recarrega o jogo salvo
         if (opt == 2)
         {
             FILE* save;
@@ -241,11 +220,9 @@ int main()
                 system("cls");
                 while (manterjogo)
                 {
-                    ////////////////////////////////////////////////////////////////////////////////////
                     des_masmorra(&pos);
                     mov(&pos);
                     Sleep(100);
-                    ////////////////////////////////////////////////////////////////////////////////////
                 }
             }
             
