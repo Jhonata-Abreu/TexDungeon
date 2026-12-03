@@ -309,7 +309,7 @@ void mov(COORD *pos, int *continuarjogo, int *vit_der, int *quant)
     } 
 
     // Verifica se a nova posição está dentro dos limites da masmorra e não é uma parede
-    if ( n_posx >= 0 && n_posx < LARGURA && *vit_der == -1 &&
+    if ( n_posx >= 0 && n_posx < LARGURA && (*vit_der) == -1 &&
     n_posy >= 0 && n_posy < ALTURA && valida_turno == 1 &&
     salas[salaAtual].mapa[n_posy][n_posx] != '#')
     {

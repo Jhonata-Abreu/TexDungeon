@@ -31,9 +31,9 @@ extern Sala salas[MAX_SALAS];// Declaração do vetor de struct
 extern int salaAtual;
 extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;
-extern int manterjogo;
+int manterjogo;
 extern jogador personagem;
-extern int NumItem, Ctrl, ganhar_perder;
+int NumItem, Ctrl, ganhar_perder;
 
 
 
