@@ -192,7 +192,7 @@ Sala salas[MAX_SALAS] =
 void mov(COORD *pos)
 {
     int valida_turno = 0;
-    int n_posx = pos->X;
+    int n_posx = pos->X;// declaração da variável que guarda a posição no x do jogador
     int n_posy = pos->Y; 
     char salvar;
 

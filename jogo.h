@@ -9,7 +9,7 @@ typedef struct
 {
     char mapa[ALTURA][LARGURA + 1];
     
-}Sala;
+}Sala; //Definição da struct das salas
 
 typedef struct {
 
@@ -27,7 +27,7 @@ typedef struct {
 }jogador;
 
 // Declaração da masmorra e campo de visão
-extern Sala salas[MAX_SALAS];
+extern Sala salas[MAX_SALAS];// Declaração do vetor de struct
 extern int salaAtual;
 extern char campo_visao[ALTURA][LARGURA + 1];
 extern COORD pos;

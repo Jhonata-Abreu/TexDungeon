@@ -124,12 +124,12 @@ void trocarSala(int *salaAtual, COORD *pos) {
 // Função para desenhar a masmorra
 void des_masmorra(char mapa[ALTURA][LARGURA], COORD *pos)
 {
-    SetConsoleOutputCP(65001);
+    SetConsoleOutputCP(65001);// Configura a saída do console do windows para interpretar UTF-8
     
-    int i, j, jaRealizado;
+    int i, j, jaRealizado;// Variávei de controle do loop e de evento
     HANDLE hsaid = GetStdHandle(STD_OUTPUT_HANDLE);//variável especial que lida com o output do sistema
-    COORD coord = {0, 0};
-    SetConsoleCursorPosition(hsaid,coord);//Coloca a saida do console no canto superior esquerdo do console
+    COORD coord = {0, 0};// Variável que coloca a coordenada para o canto superior esquerdo
+    SetConsoleCursorPosition(hsaid,coord);//Move o cursor para canto superior esquerdo do console
 
     atualizarVisao(); // Atualiza o campo de visão antes de desenhar a masmorra
 
